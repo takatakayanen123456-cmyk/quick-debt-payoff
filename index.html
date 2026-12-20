@@ -1,0 +1,3035 @@
+<!DOCTYPE html>
+<html lang="ja" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>クイック借入・ローン返済＆おまとめ即決シミュレーター｜登録不要・無料で4プラン比較</title>
+  <meta name="description" content="複数ローンの返済シミュレーションを登録不要・無料で即時比較。リボ払いやカードローン、おまとめローンの利息差・完済予定日・節約額を雪だるま式・雪崩式・一本化の4パターンで自動試算し、CSV出力やA4印刷にも対応する安全なブラウザ完結ツールです。">
+  <!-- Google AdSense Verification / Client ID (本番公開時にコメント解除して有効化)
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8713063737815422" crossorigin="anonymous"></script>
+  -->
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --border-light: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: #eff6ff;
+      --success: #047857;
+      --success-soft: #ecfdf5;
+      --warning: #b45309;
+      --warning-soft: #fffbeb;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --c-base: #64748b;
+      --c-snowball: #0284c7;
+      --c-avalanche: #059669;
+      --c-consol: #7c3aed;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Header */
+    .site-header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 20px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .header-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-area {
+      flex: 1 1 320px;
+    }
+
+    .site-title {
+      margin: 0 0 4px 0;
+      font-size: 1.35rem;
+      font-weight: 800;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+    }
+
+    .site-subtitle {
+      margin: 0;
+      font-size: 0.88rem;
+      color: #cbd5e1;
+    }
+
+    .controls-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .control-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .control-pill label {
+      font-size: 0.78rem;
+      color: #e2e8f0;
+      white-space: nowrap;
+    }
+
+    /* iPhone Safari Auto-Zoom Prevention: font-size >= 16px */
+    input, select, textarea {
+      font-size: 16px;
+      font-family: inherit;
+      color: var(--text);
+      max-width: 100%;
+    }
+
+    .control-pill select {
+      background: #ffffff;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      padding: 4px 8px;
+      min-height: 34px;
+      font-weight: 600;
+    }
+
+    /* Disclaimer Banner (Non-blocking) */
+    .disclaimer-banner {
+      background: #eef2ff;
+      border-left: 4px solid var(--primary);
+      color: #1e3a8a;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      margin-bottom: 16px;
+    }
+
+    /* Print-only Header */
+    .print-header {
+      display: none;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Buttons */
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, transform 0.05s;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: var(--surface-alt);
+      border-color: #94a3b8;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn-danger-outline {
+      color: var(--danger);
+      border-color: #fca5a5;
+      background: #fff;
+    }
+
+    .btn-danger-outline:hover {
+      background: var(--danger-soft);
+    }
+
+    .btn-sm {
+      min-height: 34px;
+      padding: 4px 10px;
+      font-size: 0.82rem;
+    }
+
+    /* Loan Rows Table / Responsive Cards */
+    .loan-list-header {
+      display: grid;
+      grid-template-columns: 44px 1.4fr 1fr 0.8fr 1fr 44px;
+      gap: 8px;
+      padding: 6px 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .loan-row {
+      display: grid;
+      grid-template-columns: 44px 1.4fr 1fr 0.8fr 1fr 44px;
+      gap: 8px;
+      align-items: center;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .loan-row:last-child {
+      border-bottom: none;
+    }
+
+    .loan-cell {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .loan-cell-center {
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mobile-label {
+      display: none;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .loan-row input[type="text"],
+    .loan-row input[type="number"] {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      min-height: 40px;
+    }
+
+    .loan-row input[type="number"] {
+      text-align: right;
+    }
+
+    .loan-row input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      accent-color: var(--c-consol);
+      cursor: pointer;
+    }
+
+    .btn-del-row {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      border: 1px solid #fecaca;
+      background: #fff;
+      color: var(--danger);
+      font-weight: 700;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-del-row:hover {
+      background: var(--danger-soft);
+    }
+
+    .loan-summary-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 12px;
+      padding: 10px 14px;
+      background: var(--surface-alt);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    /* Settings Grid */
+    .settings-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .field-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .field-help {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .input-with-unit {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .input-with-unit input {
+      flex: 1;
+      min-width: 0;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      text-align: right;
+      min-height: 42px;
+    }
+
+    .input-with-unit select {
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      min-height: 42px;
+    }
+
+    .unit-tag {
+      font-weight: 700;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      white-space: nowrap;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .preset-btn {
+      flex: 1 1 auto;
+      min-width: 68px;
+      min-height: 36px;
+      padding: 4px 10px;
+      border: 1px solid #bfdbfe;
+      background: #ffffff;
+      color: var(--primary);
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .preset-btn:hover,
+    .preset-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .consol-subgrid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    /* Results Area */
+    .conclusion-banner {
+      background: linear-gradient(135deg, #ecfdf5 0%, #eff6ff 100%);
+      border: 2px solid var(--success);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .conclusion-tag {
+      display: inline-block;
+      background: var(--success);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .conclusion-main {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #064e3b;
+      margin: 0 0 8px 0;
+    }
+
+    .milestone-line {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      border: 1px solid #a7f3d0;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.88rem;
+      color: #065f46;
+      font-weight: 600;
+    }
+
+    .warning-box {
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .warning-box.danger {
+      background: var(--danger-soft);
+      border: 1px solid #f87171;
+      color: var(--danger);
+      display: block;
+    }
+
+    .warning-box.warn {
+      background: var(--warning-soft);
+      border: 1px solid #fbbf24;
+      color: var(--warning);
+      display: block;
+    }
+
+    /* 4-Pattern Comparison Grid */
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .plan-card {
+      border: 2px solid var(--border-light);
+      border-radius: 10px;
+      padding: 14px 12px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+    }
+
+    .plan-card.best {
+      border-color: var(--success);
+      background: #f0fdf4;
+    }
+
+    .plan-card-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .plan-base .plan-card-title { color: var(--c-base); }
+    .plan-snowball .plan-card-title { color: var(--c-snowball); }
+    .plan-avalanche .plan-card-title { color: var(--c-avalanche); }
+    .plan-consol .plan-card-title { color: var(--c-consol); }
+
+    .plan-metric {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .plan-metric-label {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .plan-metric-val {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .plan-metric-val.save-pos {
+      color: var(--success);
+    }
+
+    .plan-metric-val.save-neg {
+      color: var(--danger);
+    }
+
+    .best-ribbon {
+      position: absolute;
+      top: -10px;
+      right: 10px;
+      background: var(--success);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    /* Pure CSS Bar Charts */
+    .chart-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .chart-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .chart-title {
+      margin: 0 0 12px 0;
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .bar-row {
+      margin-bottom: 10px;
+    }
+
+    .bar-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .bar-label-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 16px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .bar-base { background: var(--c-base); }
+    .bar-snowball { background: var(--c-snowball); }
+    .bar-avalanche { background: var(--c-avalanche); }
+    .bar-consol { background: var(--c-consol); }
+
+    /* Balance Trajectory Visual (Stacked Month Snapshots) */
+    .timeline-chart {
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      height: 120px;
+      padding-top: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tl-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+      min-width: 0;
+    }
+
+    .tl-bars {
+      width: 100%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 2px;
+      height: 100%;
+    }
+
+    .tl-bar {
+      width: 45%;
+      border-radius: 3px 3px 0 0;
+      min-height: 2px;
+    }
+
+    .tl-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Schedule Accordion */
+    details.schedule-accordion {
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      background: #fff;
+      margin-top: 12px;
+    }
+
+    details.schedule-accordion summary {
+      padding: 12px 14px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      cursor: pointer;
+      background: var(--surface-alt);
+      border-radius: 10px;
+      user-select: none;
+    }
+
+    details.schedule-accordion[open] summary {
+      border-bottom: 1px solid var(--border-light);
+      border-radius: 10px 10px 0 0;
+    }
+
+    .schedule-body {
+      padding: 12px;
+    }
+
+    .schedule-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      max-height: 360px;
+      overflow-y: auto;
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+    }
+
+    table.schedule-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      min-width: 520px;
+    }
+
+    table.schedule-table th,
+    table.schedule-table td {
+      padding: 8px 10px;
+      text-align: right;
+      border-bottom: 1px solid var(--border-light);
+      white-space: nowrap;
+    }
+
+    table.schedule-table th:first-child,
+    table.schedule-table td:first-child,
+    table.schedule-table th:nth-child(2),
+    table.schedule-table td:nth-child(2) {
+      text-align: left;
+    }
+
+    table.schedule-table thead th {
+      position: sticky;
+      top: 0;
+      background: #f1f5f9;
+      font-weight: 700;
+      z-index: 1;
+    }
+
+    /* Action Bar */
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+      z-index: 9999;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    /* AdSense Slot (Hidden before approval / no dummy banners) */
+    .ad-slot {
+      display: none;
+      margin: 16px auto;
+      text-align: center;
+      min-height: 0;
+    }
+
+    /* Educational Content & FAQ */
+    .article-card h2 {
+      font-size: 1.15rem;
+      margin: 0 0 10px 0;
+      color: #1e3a8a;
+      border-left: 4px solid var(--primary);
+      padding-left: 10px;
+    }
+
+    .article-card p, .article-card li {
+      font-size: 0.94rem;
+      color: #334155;
+      margin: 0 0 10px 0;
+    }
+
+    .article-card ul {
+      padding-left: 20px;
+      margin: 0 0 12px 0;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border-light);
+      padding: 10px 0;
+    }
+
+    .faq-item:last-child {
+      border-bottom: none;
+    }
+
+    .faq-item summary {
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .faq-item p {
+      margin: 8px 0 0 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Disclaimer Result Box */
+    .result-disclaimer {
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      background: #f8fafc;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-light);
+    }
+
+    /* Footer */
+    .site-footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 24px 16px;
+      margin-top: 24px;
+      font-size: 0.84rem;
+    }
+
+    .footer-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .footer-links a {
+      color: #93c5fd;
+      text-decoration: underline;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 820px) {
+      .plans-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .settings-grid,
+      .chart-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .container {
+        padding: 10px;
+      }
+      .card {
+        padding: 14px;
+      }
+      .loan-list-header {
+        display: none;
+      }
+      .loan-row {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        background: var(--surface-alt);
+        border: 1px solid var(--border-light);
+        border-radius: 10px;
+        margin-bottom: 10px;
+        padding: 12px;
+      }
+      .loan-row .cell-check {
+        grid-column: 1 / 2;
+        flex-direction: row;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 8px;
+      }
+      .loan-row .cell-del {
+        grid-column: 2 / 3;
+        align-items: flex-end;
+      }
+      .loan-row .cell-name {
+        grid-column: 1 / 3;
+      }
+      .mobile-label {
+        display: block;
+      }
+      .plans-grid {
+        grid-template-columns: 1fr;
+      }
+      .consol-subgrid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Print (A4 PDF) Styles */
+    @media print {
+      body {
+        background: #ffffff;
+        color: #000000;
+        font-size: 11pt;
+      }
+      .site-header,
+      .disclaimer-banner,
+      .controls-top,
+      .btn,
+      .btn-group,
+      .preset-row,
+      .action-bar,
+      .ad-slot,
+      .btn-del-row,
+      .site-footer,
+      .article-card,
+      .faq-card,
+      .no-print {
+        display: none !important;
+      }
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+      .print-header {
+        display: block !important;
+        border-bottom: 2px solid #0f172a;
+        padding-bottom: 8px;
+        margin-bottom: 12px;
+      }
+      .print-meta {
+        display: flex;
+        justify-content: space-between;
+        font-size: 10pt;
+        margin-bottom: 6px;
+      }
+      .print-memo {
+        border: 1px solid #94a3b8;
+        height: 44px;
+        padding: 4px 8px;
+        font-size: 9pt;
+        color: #475569;
+      }
+      .card {
+        box-shadow: none;
+        border: 1px solid #cbd5e1;
+        padding: 10px;
+        margin-bottom: 10px;
+        break-inside: avoid;
+      }
+      .plans-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 6px;
+      }
+      .chart-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .table-wrap {
+        max-height: none;
+        overflow: visible;
+      }
+      @page {
+        size: A4 portrait;
+        margin: 12mm;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-area">
+        <h1 class="site-title" data-i18n="app_title">クイック借入・ローン返済＆おまとめ即決シミュレーター</h1>
+        <p class="site-subtitle" data-i18n="app_subtitle">登録不要・外部送信ゼロ。複数ローンを「現状維持・雪だるま式・雪崩式・おまとめ」で即時比較</p>
+      </div>
+      <div class="controls-top">
+        <div class="control-pill">
+          <label for="langSelect" data-i18n="label_lang">言語</label>
+          <select id="langSelect" aria-label="Language">
+            <option value="AUTO">AUTO</option>
+            <option value="ja">日本語</option>
+            <option value="en">English</option>
+            <option value="zh">简体中文</option>
+            <option value="ko">한국어</option>
+            <option value="es">Español</option>
+            <option value="pt">Português</option>
+            <option value="fr">Français</option>
+            <option value="de">Deutsch</option>
+          </select>
+        </div>
+        <div class="control-pill">
+          <label for="currencySelect" data-i18n="label_currency">通貨</label>
+          <select id="currencySelect" aria-label="Currency">
+            <option value="JPY">JPY (¥)</option>
+            <option value="USD">USD ($)</option>
+            <option value="EUR">EUR (€)</option>
+            <option value="GBP">GBP (£)</option>
+            <option value="CAD">CAD (C$)</option>
+            <option value="AUD">AUD (A$)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- A4印刷時のみ表示されるヘッダー・メモ欄 -->
+    <div class="print-header">
+      <div class="print-meta">
+        <strong data-i18n="app_title">クイック借入・ローン返済＆おまとめ即決シミュレーター</strong>
+        <span id="printDate"></span>
+      </div>
+      <div class="print-memo" data-i18n="print_memo_label">メモ（手書き・印刷用）：</div>
+    </div>
+
+    <!-- 非ブロッキング免責バナー -->
+    <div class="disclaimer-banner" role="note" data-i18n="disclaimer_banner">
+      🔒 入力データはすべて端末内（ブラウザのLocalStorage）のみに自動保存され、外部サーバーへ一切送信されません。本試算は「月利＝年利÷12」の概算モデルです。
+    </div>
+
+    <!-- Step 1: 複数ローン入力 -->
+    <section class="card" aria-labelledby="step1Title">
+      <div class="card-header">
+        <h2 class="card-title" id="step1Title">
+          <span class="step-badge">1</span>
+          <span data-i18n="sec_loans_title">現在の借入・ローンを入力（最大10件）</span>
+        </h2>
+        <div class="btn-group">
+          <button type="button" class="btn btn-primary btn-sm" id="addLoanBtn" data-i18n="btn_add_loan">＋ ローンを追加</button>
+          <button type="button" class="btn btn-sm" id="loadSampleBtn" data-i18n="btn_load_sample">サンプル読込</button>
+          <button type="button" class="btn btn-danger-outline btn-sm" id="clearAllBtn" data-i18n="btn_clear_all">全消去（クリア）</button>
+        </div>
+      </div>
+
+      <div class="loan-list-header">
+        <div style="text-align:center;" data-i18n="col_consol">対象</div>
+        <div data-i18n="col_name">ローン名</div>
+        <div style="text-align:right;" data-i18n="col_balance">現在残高</div>
+        <div style="text-align:right;" data-i18n="col_apr">年利 (%)</div>
+        <div style="text-align:right;" data-i18n="col_minpay">最低返済額/月</div>
+        <div></div>
+      </div>
+      <div id="loanList"></div>
+
+      <div class="loan-summary-strip">
+        <span><span data-i18n="sum_balance_label">合計残高：</span><strong id="sumBalance">¥0</strong></span>
+        <span><span data-i18n="sum_minpay_label">毎月の最低返済額 合計：</span><strong id="sumMinPay">¥0</strong></span>
+        <span><span data-i18n="sum_consol_count_label">おまとめ対象：</span><strong id="sumConsolCount">0</strong></span>
+      </div>
+    </section>
+
+    <!-- Step 2: 追加返済 ＆ おまとめ設定 -->
+    <section class="card" aria-labelledby="step2Title">
+      <div class="card-header">
+        <h2 class="card-title" id="step2Title">
+          <span class="step-badge">2</span>
+          <span data-i18n="sec_settings_title">毎月の追加返済 ＆ おまとめ（一本化）設定</span>
+        </h2>
+      </div>
+
+      <div class="settings-grid">
+        <!-- 追加返済 -->
+        <div class="field-box">
+          <label class="field-label" for="extraPayInput" data-i18n="label_extra_pay">毎月の追加返済額（余剰資金）</label>
+          <div class="input-with-unit">
+            <span class="unit-tag" id="extraCurrencyTag">¥</span>
+            <input type="number" id="extraPayInput" min="0" step="any" inputmode="decimal" onfocus="this.select()">
+          </div>
+          <div class="preset-row" id="extraPresets"></div>
+          <p class="field-help" data-i18n="help_extra_pay">雪だるま式・雪崩式・おまとめのすべてにこの金額を上乗せして試算します。</p>
+        </div>
+
+        <!-- おまとめ設定 -->
+        <div class="field-box">
+          <label class="field-label" data-i18n="label_consol_settings">おまとめ（一本化）の条件</label>
+          <div class="consol-subgrid">
+            <div>
+              <label for="consolAprInput" class="mobile-label" style="display:block;" data-i18n="label_consol_apr">想定金利（年利 %）</label>
+              <div class="input-with-unit">
+                <input type="number" id="consolAprInput" min="0" max="100" step="0.01" inputmode="decimal" onfocus="this.select()">
+                <span class="unit-tag">%</span>
+              </div>
+            </div>
+            <div>
+              <label for="consolFeeInput" class="mobile-label" style="display:block;" data-i18n="label_consol_fee">初期手数料・諸費用</label>
+              <div class="input-with-unit">
+                <input type="number" id="consolFeeInput" min="0" step="any" inputmode="decimal" onfocus="this.select()">
+                <select id="consolFeeType" aria-label="Fee Type">
+                  <option value="amount" id="feeTypeAmountOpt">¥</option>
+                  <option value="percent">%</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <p class="field-help" data-i18n="help_consol_settings">上の表で「対象」にチェックを入れたローンだけを合算し、初期手数料を加算して試算します（未チェック分は並行返済）。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 3: 比較結果サマリー -->
+    <section class="card" aria-labelledby="step3Title">
+      <div class="card-header">
+        <h2 class="card-title" id="step3Title">
+          <span class="step-badge">3</span>
+          <span data-i18n="sec_results_title">4パターン返済比較 ＆ 結論サマリー</span>
+        </h2>
+      </div>
+
+      <!-- 警告エリア -->
+      <div id="warningLoop" class="warning-box" role="alert"></div>
+      <div id="warningConsolLoss" class="warning-box" role="alert"></div>
+      <div id="warningNoConsol" class="warning-box" role="alert"></div>
+
+      <!-- 結論バッジ -->
+      <div class="conclusion-banner" id="conclusionBanner">
+        <span class="conclusion-tag" data-i18n="badge_best_plan">最安プラン自動判定</span>
+        <p class="conclusion-main" id="conclusionText">-</p>
+        <div class="milestone-line" id="milestoneText">-</div>
+      </div>
+
+      <!-- 4パターン比較カード -->
+      <div class="plans-grid" id="plansGrid"></div>
+
+      <!-- 純CSSチャート -->
+      <div class="chart-grid">
+        <div class="chart-box">
+          <h3 class="chart-title" data-i18n="chart_interest_title">総支払利息の比較（低いほどお得）</h3>
+          <div id="interestBars"></div>
+        </div>
+        <div class="chart-box">
+          <h3 class="chart-title" data-i18n="chart_balance_title">残高推移の比較（現状維持 vs 最安プラン）</h3>
+          <div class="timeline-chart" id="timelineChart"></div>
+          <div class="tl-labels" id="timelineLabels"></div>
+        </div>
+      </div>
+
+      <!-- 月次返済スケジュール表（アコーディオン） -->
+      <details class="schedule-accordion" id="scheduleAccordion">
+        <summary data-i18n="accordion_schedule_title">月次返済スケジュール表を開く（元本・利息・残高推移）</summary>
+        <div class="schedule-body">
+          <div class="schedule-controls">
+            <label for="schedulePlanSelect" style="font-size:0.86rem;font-weight:700;" data-i18n="label_schedule_plan">表示プラン：</label>
+            <select id="schedulePlanSelect" style="padding:6px 10px;border:1px solid var(--border);border-radius:8px;background:#fff;">
+              <option value="avalanche" data-i18n="plan_avalanche">② 雪崩式（高金利順）</option>
+              <option value="snowball" data-i18n="plan_snowball">① 雪だるま式（少額残高順）</option>
+              <option value="consol" data-i18n="plan_consol">③ おまとめ（一本化）</option>
+              <option value="base" data-i18n="plan_base">0. 現状維持</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table class="schedule-table">
+              <thead>
+                <tr>
+                  <th data-i18n="th_month">月</th>
+                  <th data-i18n="th_date">年月</th>
+                  <th data-i18n="th_payment">総返済額</th>
+                  <th data-i18n="th_principal">元本充当</th>
+                  <th data-i18n="th_interest">利息額</th>
+                  <th data-i18n="th_balance">月末残高</th>
+                </tr>
+              </thead>
+              <tbody id="scheduleTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+
+      <!-- 出力・保存・共有ボタン -->
+      <div class="action-bar no-print">
+        <button type="button" class="btn" id="csvExportBtn" data-i18n="btn_csv">CSV出力（月別表）</button>
+        <button type="button" class="btn" id="printBtn" data-i18n="btn_print">A4印刷 / PDF保存</button>
+        <button type="button" class="btn" id="copyResultBtn" data-i18n="btn_copy_result">結果をコピー</button>
+        <button type="button" class="btn btn-primary" id="shareUrlBtn" data-i18n="btn_share">共有URL・SNSシェア</button>
+      </div>
+
+      <p class="result-disclaimer" data-i18n="result_disclaimer">
+        ※計算前提：月利＝年利÷12の概算モデルで、毎月の返済は「発生利息→元本」の順で充当します。「現状維持」は現在の最低返済額を固定して計算しており、リボ払い等の残高スライド方式による変動や遅延損害金・日割り計算の端数差は反映されません。
+      </p>
+    </section>
+
+    <!-- AdSense広告枠 1（結果サマリー直下・審査前は非表示） -->
+    <div class="ad-slot" id="adSlotResult" aria-hidden="true"></div>
+
+    <!-- AdSense審査対策・解説記事セクション -->
+    <article class="card article-card">
+      <h2 data-i18n="art1_title">雪だるま式と雪崩式の違いとは？複数ローンの返済戦略をわかりやすく解説</h2>
+      <p data-i18n="art1_p1">複数のリボ払いやカードローン、自動車ローンを同時に抱えている場合、登録不要の無料シミュレーターで返済順序を比べるだけで、支払う総利息と完済予定日が大きく変わります。代表的な戦略が「雪だるま式」と「雪崩式」です。</p>
+      <ul>
+        <li data-i18n="art1_li1"><strong>① 雪だるま式（残高が小さい順）：</strong>金利の高低にかかわらず、最も残高が少ないローンから集中して完済します。最初の完済までが早いため達成感を得やすく、返済のモチベーションを保ちやすいのが強みです。</li>
+        <li data-i18n="art1_li2"><strong>② 雪崩式（金利が高い順）：</strong>年利が最も高い借入（リボ払いや高金利のカードローンなど）から優先的に返済します。利息の発生源を真っ先に断つため、理論上もっとも総支払利息を抑えられ、完済も早くなります。</li>
+      </ul>
+      <p data-i18n="art1_p2">どちらの方法でも、1つのローンを完済した後に「浮いた毎月の返済額を次のローンへそのまま上乗せ（ロールオーバー）」することが成功の鍵です。本ツールではこの上乗せ計算をブラウザ内で自動実行し、現状維持との差額をひと目で確認できます。</p>
+    </article>
+
+    <article class="card article-card">
+      <h2 data-i18n="art2_title">おまとめローン（一本化）で損をしないための注意点</h2>
+      <p data-i18n="art2_p1">「金利が下がるならおまとめローンに一本化したほうが必ずお得」と思われがちですが、条件によっては総支払額が増えてしまう「借り換え負け」が起こることがあります。以下の3点を必ず事前にシミュレーションしましょう。</p>
+      <ul>
+        <li data-i18n="art2_li1"><strong>初期手数料・諸費用を含めて比べる：</strong>金利が低くても、事務手数料や保証料が上乗せされると、節約できる利息を上回ってしまうケースがあります。本ツールでは定額または％で諸費用を含めた総支払額を試算できます。</li>
+        <li data-i18n="art2_li2"><strong>低金利ローンはあえて外す：</strong>住宅ローンや低金利のカーローンまで高めの金利へ一本化すると逆効果です。チェックボックスで「高金利の借入だけ」を対象に選び、低金利分は並行返済する比較が有効です。</li>
+        <li data-i18n="art2_li3"><strong>返済期間の長期化に注意：</strong>毎月の返済額を下げすぎて返済期間が延びると、金利が下がっても結果的に支払う総利息が増えます。余剰資金の追加返済もあわせて検討しましょう。</li>
+      </ul>
+    </article>
+
+    <!-- AdSense広告枠 2（解説記事とFAQの間・審査前は非表示） -->
+    <div class="ad-slot" id="adSlotMid" aria-hidden="true"></div>
+
+    <!-- FAQセクション -->
+    <section class="card article-card faq-card" aria-labelledby="faqTitle">
+      <h2 id="faqTitle" data-i18n="faq_title">よくある質問（FAQ）</h2>
+      <details class="faq-item">
+        <summary data-i18n="faq_q1">入力した借入残高や金利のデータはどこかに送信されますか？</summary>
+        <p data-i18n="faq_a1">いいえ、一切送信されません。本ツールはサーバー通信を行わない完全ブラウザ完結型です。入力内容はご利用中の端末内（LocalStorage）にのみ自動保存されるため、個人情報を気にせず安心して試算できます。</p>
+      </details>
+      <details class="faq-item">
+        <summary data-i18n="faq_q2">「返済額が利息を下回っています」と警告が出た場合は？</summary>
+        <p data-i18n="faq_a2">毎月の最低返済額が、初月に発生する利息以下になっているため、元本が減らず理論上完済できない状態です。追加返済額を増やすか、低金利への一本化、または借入先へ返済条件の相談をご検討ください。</p>
+      </details>
+      <details class="faq-item">
+        <summary data-i18n="faq_q3">計算結果を紙に印刷したり、Excelで管理できますか？</summary>
+        <p data-i18n="faq_a3">はい。「CSV出力（月別表）」ボタンで文字化けしにくいBOM付きUTF-8形式のCSVファイルを保存でき、Excel等で開けます。また「A4印刷 / PDF保存」を押すと広告やボタンを自動で隠し、メモ欄付きの綺麗なA4レイアウトで出力できます。</p>
+      </details>
+      <details class="faq-item">
+        <summary data-i18n="faq_q4">共有URLを送ると、借入先や生々しい残高も相手に見えますか？</summary>
+        <p data-i18n="faq_a4">SNSシェア用の自動生成テキストでは残高を伏せ、「節約できた利息額」と「完済予定年月」のみを表示します。なお、URL自体には再現用の数値パラメータ（通貨・残高・金利等）が含まれますので、公開SNSへのURL貼り付け時はご注意ください。</p>
+      </details>
+    </section>
+  </main>
+<!-- AdSense広告枠 3（フッター上部・審査前は非表示） -->
+  <div class="ad-slot" id="adSlotFooter" aria-hidden="true"></div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-links">
+        <a href="./privacy" data-i18n="privacy_link">プライバシーポリシー</a>
+        <a href="mailto:kasimayu@orion.ocn.ne.jp" data-i18n="contact_link">お問い合わせ：kasimayu@orion.ocn.ne.jp</a>
+      </div>
+      <p style="margin:0;color:#94a3b8;" data-i18n="footer_disclaimer">
+        免責事項：本ツールは「月利＝年利÷12」の概算シミュレーションを提供するものであり、金融・法律上の助言を行うものではありません。実際の返済額・手数料・利息計算は各金融機関の契約条件により異なります。
+      </p>
+      <p style="margin:0;color:#64748b;">© 2026 Quick Debt Payoff Calculator</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'quick_debt_payoff_v4_state';
+      const MAX_LOANS = 10;
+      const MAX_MONTHS = 600;
+
+      const CURRENCY_META = {
+        JPY: { symbol: '¥', decimals: 0, presets: [0, 5000, 10000, 30000] },
+        USD: { symbol: '$', decimals: 0, presets: [0, 50, 100, 300] },
+        EUR: { symbol: '€', decimals: 0, presets: [0, 50, 100, 300] },
+        GBP: { symbol: '£', decimals: 0, presets: [0, 50, 100, 300] },
+        CAD: { symbol: 'C$', decimals: 0, presets: [0, 50, 100, 300] },
+        AUD: { symbol: 'A$', decimals: 0, presets: [0, 50, 100, 300] }
+      };
+
+      const SAMPLES_BY_LANG = {
+        ja: {
+          currency: 'JPY',
+          extraPay: 10000,
+          consolApr: 9.8,
+          consolFee: 30000,
+          consolFeeType: 'amount',
+          loans: [
+            { name: 'カードA（リボ払い）', balance: 450000, apr: 15.0, minPay: 15000, consol: true },
+            { name: 'カードローンB', balance: 800000, apr: 14.5, minPay: 22000, consol: true },
+            { name: 'マイカーローン', balance: 1200000, apr: 3.5, minPay: 25000, consol: false }
+          ]
+        },
+        en: {
+          currency: 'USD',
+          extraPay: 100,
+          consolApr: 9.5,
+          consolFee: 3,
+          consolFeeType: 'percent',
+          loans: [
+            { name: 'Credit Card A', balance: 3500, apr: 21.9, minPay: 110, consol: true },
+            { name: 'Personal Loan B', balance: 7500, apr: 14.9, minPay: 220, consol: true },
+            { name: 'Auto Loan', balance: 12000, apr: 5.5, minPay: 280, consol: false }
+          ]
+        }
+      };
+
+      // 主要8言語辞書（1/2：ja, en, zh, ko）
+      const TRANSLATIONS = {
+        ja: {
+          meta_title: 'クイック借入・ローン返済＆おまとめ即決シミュレーター｜登録不要・無料で4プラン比較',
+          app_title: 'クイック借入・ローン返済＆おまとめ即決シミュレーター',
+          app_subtitle: '登録不要・外部送信ゼロ。複数ローンを「現状維持・雪だるま式・雪崩式・おまとめ」で即時比較',
+          label_lang: '言語',
+          label_currency: '通貨',
+          print_memo_label: 'メモ（手書き・印刷用）：',
+          disclaimer_banner: '🔒 入力データはすべて端末内（ブラウザのLocalStorage）のみに自動保存され、外部サーバーへ一切送信されません。本試算は「月利＝年利÷12」の概算モデルです。',
+          sec_loans_title: '現在の借入・ローンを入力（最大10件）',
+          btn_add_loan: '＋ ローンを追加',
+          btn_load_sample: 'サンプル読込',
+          btn_clear_all: '全消去（クリア）',
+          col_consol: '対象',
+          col_name: 'ローン名',
+          col_balance: '現在残高',
+          col_apr: '年利 (%)',
+          col_minpay: '最低返済額/月',
+          sum_balance_label: '合計残高：',
+          sum_minpay_label: '毎月の最低返済額 合計：',
+          sum_consol_count_label: 'おまとめ対象：',
+          sec_settings_title: '毎月の追加返済 ＆ おまとめ（一本化）設定',
+          label_extra_pay: '毎月の追加返済額（余剰資金）',
+          help_extra_pay: '雪だるま式・雪崩式・おまとめのすべてにこの金額を上乗せして試算します。',
+          label_consol_settings: 'おまとめ（一本化）の条件',
+          label_consol_apr: '想定金利（年利 %）',
+          label_consol_fee: '初期手数料・諸費用',
+          help_consol_settings: '上の表で「対象」にチェックを入れたローンだけを合算し、初期手数料を加算して試算します（未チェック分は並行返済）。',
+          sec_results_title: '4パターン返済比較 ＆ 結論サマリー',
+          badge_best_plan: '最安プラン自動判定',
+          plan_base: '0. 現状維持',
+          plan_snowball: '① 雪だるま式（少額残高順）',
+          plan_avalanche: '② 雪崩式（高金利順）',
+          plan_consol: '③ おまとめ（一本化）',
+          metric_months: '完済期間',
+          metric_date: '完済予定年月',
+          metric_interest: '総支払利息（手数料込）',
+          metric_saved: '現状維持比の節約額',
+          unit_months: 'ヶ月',
+          unit_years_months: '{y}年{m}ヶ月',
+          badge_cheapest: '最安',
+          msg_unpayable: '完済不可（600ヶ月超）',
+          warn_loop: '⚠️ 返済額が初月の発生利息を下回っているため、完済できないローンがあります（安全のため600ヶ月で打ち切りました）。追加返済額を増やすか条件を見直してください。',
+          warn_consol_loss: '⚠️ 注意：おまとめ後の設定（手数料込）では、総支払額が{diff}増えます（借り換え負け）。金利や手数料、対象ローンを見直してください。',
+          warn_no_consol: 'ℹ️ おまとめ対象のチェックが0件です。「③おまとめ」を比較するには、対象ローンを1つ以上チェックしてください。',
+          conclusion_best: '{plan}が最安：現状維持より総利息を {saved} 節約・{months}ヶ月短縮（完済予定：{date}）',
+          conclusion_tie: '現在の設定では現状維持（追加返済なし）と同等です。追加返済額や低金利のおまとめ設定を試してみましょう。',
+          conclusion_empty: 'ローンを1件以上入力すると、自動で4パターンの比較結果が表示されます。',
+          milestone_fmt: '🏁 第1マイルストーン：最初に完済するローンは「{name}」（{m}ヶ月目 / {date}）',
+          chart_interest_title: '総支払利息の比較（低いほどお得）',
+          chart_balance_title: '残高推移の比較（現状維持 vs 最安プラン）',
+          accordion_schedule_title: '月次返済スケジュール表を開く（元本・利息・残高推移）',
+          label_schedule_plan: '表示プラン：',
+          th_month: '月',
+          th_date: '年月',
+          th_payment: '総返済額',
+          th_principal: '元本充当',
+          th_interest: '利息額',
+          th_balance: '月末残高',
+          btn_csv: 'CSV出力（月別表）',
+          btn_print: 'A4印刷 / PDF保存',
+          btn_copy_result: '結果をコピー',
+          btn_share: '共有URL・SNSシェア',
+          result_disclaimer: '※計算前提：月利＝年利÷12の概算モデルで、毎月の返済は「発生利息→元本」の順で充当します。「現状維持」は現在の最低返済額を固定して計算しており、リボ払い等の残高スライド方式による変動や遅延損害金・日割り計算の端数差は反映されません。',
+          art1_title: '雪だるま式と雪崩式の違いとは？複数ローンの返済戦略をわかりやすく解説',
+          art1_p1: '複数のリボ払いやカードローン、自動車ローンを同時に抱えている場合、登録不要の無料シミュレーターで返済順序を比べるだけで、支払う総利息と完済予定日が大きく変わります。代表的な戦略が「雪だるま式」と「雪崩式」です。',
+          art1_li1: '<strong>① 雪だるま式（残高が小さい順）：</strong>金利の高低にかかわらず、最も残高が少ないローンから集中して完済します。最初の完済までが早いため達成感を得やすく、返済のモチベーションを保ちやすいのが強みです。',
+          art1_li2: '<strong>② 雪崩式（金利が高い順）：</strong>年利が最も高い借入（リボ払いや高金利のカードローンなど）から優先的に返済します。利息の発生源を真っ先に断つため、理論上もっとも総支払利息を抑えられ、完済も早くなります。',
+          art1_p2: 'どちらの方法でも、1つのローンを完済した後に「浮いた毎月の返済額を次のローンへそのまま上乗せ（ロールオーバー）」することが成功の鍵です。本ツールではこの上乗せ計算をブラウザ内で自動実行し、現状維持との差額をひと目で確認できます。',
+          art2_title: 'おまとめローン（一本化）で損をしないための注意点',
+          art2_p1: '「金利が下がるならおまとめローンに一本化したほうが必ずお得」と思われがちですが、条件によっては総支払額が増えてしまう「借り換え負け」が起こることがあります。以下の3点を必ず事前にシミュレーションしましょう。',
+          art2_li1: '<strong>初期手数料・諸費用を含めて比べる：</strong>金利が低くても、事務手数料や保証料が上乗せされると、節約できる利息を上回ってしまうケースがあります。本ツールでは定額または％で諸費用を含めた総支払額を試算できます。',
+          art2_li2: '<strong>低金利ローンはあえて外す：</strong>住宅ローンや低金利のカーローンまで高めの金利へ一本化すると逆効果です。チェックボックスで「高金利の借入だけ」を対象に選び、低金利分は並行返済する比較が有効です。',
+          art2_li3: '<strong>返済期間の長期化に注意：</strong>毎月の返済額を下げすぎて返済期間が延びると、金利が下がっても結果的に支払う総利息が増えます。余剰資金の追加返済もあわせて検討しましょう。',
+          faq_title: 'よくある質問（FAQ）',
+          faq_q1: '入力した借入残高や金利のデータはどこかに送信されますか？',
+          faq_a1: 'いいえ、一切送信されません。本ツールはサーバー通信を行わない完全ブラウザ完結型です。入力内容はご利用中の端末内（LocalStorage）にのみ自動保存されるため、個人情報を気にせず安心して試算できます。',
+          faq_q2: '「返済額が利息を下回っています」と警告が出た場合は？',
+          faq_a2: '毎月の最低返済額が、初月に発生する利息以下になっているため、元本が減らず理論上完済できない状態です。追加返済額を増やすか、低金利への一本化、または借入先へ返済条件の相談をご検討ください。',
+          faq_q3: '計算結果を紙に印刷したり、Excelで管理できますか？',
+          faq_a3: 'はい。「CSV出力（月別表）」ボタンで文字化けしにくいBOM付きUTF-8形式のCSVファイルを保存でき、Excel等で開けます。また「A4印刷 / PDF保存」を押すと広告やボタンを自動で隠し、メモ欄付きの綺麗なA4レイアウトで出力できます。',
+          faq_q4: '共有URLを送ると、借入先や生々しい残高も相手に見えますか？',
+          faq_a4: 'SNSシェア用の自動生成テキストでは残高を伏せ、「節約できた利息額」と「完済予定年月」のみを表示します。なお、URL自体には再現用の数値パラメータ（通貨・残高・金利等）が含まれますので、公開SNSへのURL貼り付け時はご注意ください。',
+          privacy_link: 'プライバシーポリシー',
+          contact_link: 'お問い合わせ：kasimayu@orion.ocn.ne.jp',
+          footer_disclaimer: '免責事項：本ツールは「月利＝年利÷12」の概算シミュレーションを提供するものであり、金融・法律上の助言を行うものではありません。実際の返済額・手数料・利息計算は各金融機関の契約条件により異なります。',
+          toast_copied: '結果をコピーしました',
+          toast_url_copied: '共有用URLとテキストをコピーしました',
+          toast_csv_done: 'CSVファイルをダウンロードしました',
+          toast_cleared: '入力データを消去しました',
+          toast_max_loans: 'ローンは最大10件までです',
+          default_loan_name: 'ローン {n}',
+          share_text_fmt: '【返済シミュレーション結果】{plan}で現状維持より利息を{saved}節約でき、{date}に完済予定！ #ローン返済 #家計管理'
+        },
+        en: {
+          meta_title: 'Quick Debt Payoff Calculator | Free Snowball vs Avalanche & Consolidation',
+          app_title: 'Quick Debt Payoff Calculator',
+          app_subtitle: 'Free, no sign-up, 100% local storage. Compare Current, Snowball, Avalanche & Consolidation instantly.',
+          label_lang: 'Language',
+          label_currency: 'Currency',
+          print_memo_label: 'Notes (for print / handwriting):',
+          disclaimer_banner: '🔒 All inputs are saved locally in your browser (LocalStorage) with zero server uploads. Calculations use an estimated monthly rate (APR ÷ 12).',
+          sec_loans_title: 'Enter Your Current Debts (Up to 10)',
+          btn_add_loan: '+ Add Loan',
+          btn_load_sample: 'Load Sample',
+          btn_clear_all: 'Clear All',
+          col_consol: 'Consolidate',
+          col_name: 'Loan Name',
+          col_balance: 'Balance',
+          col_apr: 'APR (%)',
+          col_minpay: 'Min Payment/mo',
+          sum_balance_label: 'Total Balance: ',
+          sum_minpay_label: 'Total Min Payment/mo: ',
+          sum_consol_count_label: 'Selected for Consolidation: ',
+          sec_settings_title: 'Extra Monthly Payment & Consolidation Settings',
+          label_extra_pay: 'Extra Monthly Payment',
+          help_extra_pay: 'Added on top of minimum payments for Snowball, Avalanche, and Consolidation plans.',
+          label_consol_settings: 'Consolidation Terms',
+          label_consol_apr: 'Estimated APR (%)',
+          label_consol_fee: 'Origination Fee / Costs',
+          help_consol_settings: 'Only checked loans are combined with the fee added. Unchecked loans are paid in parallel.',
+          sec_results_title: '4-Plan Payoff Comparison & Summary',
+          badge_best_plan: 'Best Plan Auto-Detected',
+          plan_base: '0. Current Path',
+          plan_snowball: '1. Snowball (Lowest Balance)',
+          plan_avalanche: '2. Avalanche (Highest APR)',
+          plan_consol: '3. Consolidation',
+          metric_months: 'Payoff Time',
+          metric_date: 'Debt-Free Date',
+          metric_interest: 'Total Interest + Fees',
+          metric_saved: 'Savings vs Current',
+          unit_months: ' mo',
+          unit_years_months: '{y}y {m}m',
+          badge_cheapest: 'BEST',
+          msg_unpayable: 'Unpayable (>600 mo)',
+          warn_loop: '⚠️ Warning: Some payments do not cover first-month interest (capped at 600 months to prevent freeze). Increase extra payment or review terms.',
+          warn_consol_loss: '⚠️ Caution: Under these consolidation settings (including fees), total cost increases by {diff}. Check your APR, fees, or selected loans.',
+          warn_no_consol: 'ℹ️ No loans are selected for consolidation. Check at least one loan above to compare the Consolidation plan.',
+          conclusion_best: '{plan} is cheapest: Save {saved} in interest and finish {months} months sooner (Debt-free: {date})',
+          conclusion_tie: 'Matches your current path. Try adding an extra monthly payment or adjusting consolidation APR.',
+          conclusion_empty: 'Add at least one loan to see your 4-plan comparison.',
+          milestone_fmt: '🏁 First Milestone: "{name}" paid off first (Month {m} / {date})',
+          chart_interest_title: 'Total Interest & Fees Comparison (Lower is Better)',
+          chart_balance_title: 'Balance Trajectory (Current vs Best Plan)',
+          accordion_schedule_title: 'Open Monthly Amortization Schedule (Principal, Interest & Balance)',
+          label_schedule_plan: 'Show Plan: ',
+          th_month: 'Mo',
+          th_date: 'Date',
+          th_payment: 'Payment',
+          th_principal: 'Principal',
+          th_interest: 'Interest',
+          th_balance: 'End Balance',
+          btn_csv: 'CSV Export',
+          btn_print: 'A4 Print / Save PDF',
+          btn_copy_result: 'Copy Summary',
+          btn_share: 'Share URL / Social',
+          result_disclaimer: '*Assumptions: Estimated monthly rate = APR ÷ 12. Payments apply to interest first, then principal. "Current Path" assumes fixed minimum payments.',
+          art1_title: 'Snowball vs Avalanche: How to Choose Your Debt Payoff Strategy',
+          art1_p1: 'Using a free debt payoff calculator with no sign-up lets you compare multiple loan payoff strategies instantly. The two most proven methods are Snowball and Avalanche.',
+          art1_li1: '<strong>1. Debt Snowball (Lowest Balance First):</strong> Pay off your smallest balance first to score a quick win and stay motivated.',
+          art1_li2: '<strong>2. Debt Avalanche (Highest APR First):</strong> Target the highest interest rate loan first to mathematically minimize total interest paid.',
+          art1_p2: 'Both strategies roll over each freed minimum payment into the next target loan automatically.',
+          art2_title: 'Avoid Costly Mistakes When Consolidating Debt',
+          art2_p1: 'Consolidation does not always save money. Check these three factors before refinancing:',
+          art2_li1: '<strong>Include Origination Fees:</strong> Upfront fees can erase interest savings.',
+          art2_li2: '<strong>Skip Low-APR Loans:</strong> Only consolidate high-interest debt and keep low-rate loans separate.',
+          art2_li3: '<strong>Watch the Term Length:</strong> Stretching payments too long increases total interest paid.',
+          faq_title: 'Frequently Asked Questions (FAQ)',
+          faq_q1: 'Is my financial data sent to any server?',
+          faq_a1: 'No. This multiple loan payoff calculator uses browser local storage only. Nothing is uploaded.',
+          faq_q2: 'What does the "cannot be paid off" warning mean?',
+          faq_a2: 'Your monthly payment is less than or equal to the first month\'s interest. Increase your extra payment to start reducing principal.',
+          faq_q3: 'Can I print the plan or export to Excel?',
+          faq_a3: 'Yes. Use the CSV export button (UTF-8 with BOM) for spreadsheets, or the A4 Print / PDF button for a clean printable report.',
+          faq_q4: 'Does sharing expose my loan names or balances?',
+          faq_a4: 'The auto-generated social share text hides your balances and only highlights interest saved and your debt-free date.',
+          privacy_link: 'Privacy Policy',
+          contact_link: 'Contact: kasimayu@orion.ocn.ne.jp',
+          footer_disclaimer: 'Disclaimer: This tool provides estimated calculations (monthly rate = APR ÷ 12) for informational purposes only and is not financial or legal advice.',
+          toast_copied: 'Summary copied!',
+          toast_url_copied: 'Share URL & text copied!',
+          toast_csv_done: 'CSV exported!',
+          toast_cleared: 'All data cleared',
+          toast_max_loans: 'Maximum 10 loans allowed',
+          default_loan_name: 'Loan {n}',
+          share_text_fmt: 'Debt Payoff Plan: Using {plan}, I can save {saved} in interest and be debt-free by {date}!'
+        },
+        zh: {
+          meta_title: '快速多笔贷款还款与债务整合计算器｜免注册免费对比4种方案',
+          app_title: '快速贷款还款与债务整合计算器',
+          app_subtitle: '免注册、零上传。即时对比「维持现状、雪球法、雪崩法、债务整合」4种方案',
+          label_lang: '语言',
+          label_currency: '货币',
+          print_memo_label: '备注（打印/手写用）：',
+          disclaimer_banner: '🔒 所有数据仅保存在浏览器本地（LocalStorage），绝不上传至任何服务器。本工具按「月利率＝年利率÷12」进行估算。',
+          sec_loans_title: '输入当前贷款明细（最多10笔）',
+          btn_add_loan: '＋ 添加贷款',
+          btn_load_sample: '载入示例',
+          btn_clear_all: '全部清空',
+          col_consol: '整合',
+          col_name: '名称',
+          col_balance: '当前余额',
+          col_apr: '年利率 (%)',
+          col_minpay: '最低月供',
+          sum_balance_label: '总余额：',
+          sum_minpay_label: '最低月供合计：',
+          sum_consol_count_label: '纳入整合：',
+          sec_settings_title: '每月额外还款与债务整合设置',
+          label_extra_pay: '每月额外还款额',
+          help_extra_pay: '在雪球法、雪崩法和整合方案中自动叠加此金额。',
+          label_consol_settings: '债务整合条件',
+          label_consol_apr: '预计年利率 (%)',
+          label_consol_fee: '手续费/初期费用',
+          help_consol_settings: '仅勾选的贷款会被合并并计入手续费，未勾选的贷款将并行还款。',
+          sec_results_title: '4种还款方案对比与结论',
+          badge_best_plan: '自动推荐最省钱方案',
+          plan_base: '0. 维持现状',
+          plan_snowball: '① 雪球法（小额优先）',
+          plan_avalanche: '② 雪崩法（高息优先）',
+          plan_consol: '③ 债务整合',
+          metric_months: '还清时间',
+          metric_date: '预计还清年月',
+          metric_interest: '总利息（含费用）',
+          metric_saved: '较现状节省',
+          unit_months: '个月',
+          unit_years_months: '{y}年{m}个月',
+          badge_cheapest: '最省',
+          msg_unpayable: '无法还清（超600个月）',
+          warn_loop: '⚠️ 警告：部分贷款月供低于首月利息，无法还清（已在600个月处安全停止）。',
+          warn_consol_loss: '⚠️ 注意：当前整合设置（含费用）会使总支出增加 {diff}。',
+          warn_no_consol: 'ℹ️ 当前未勾选任何整合贷款，请至少勾选1笔进行对比。',
+          conclusion_best: '{plan}最划算：比现状节省利息 {saved}，提前 {months} 个月还清（预计：{date}）',
+          conclusion_tie: '与维持现状相同，请尝试增加额外还款或调整整合利率。',
+          conclusion_empty: '请至少输入1笔贷款以查看对比结果。',
+          milestone_fmt: '🏁 第一里程碑：最先还清「{name}」（第{m}个月 / {date}）',
+          chart_interest_title: '总利息对比（越低越划算）',
+          chart_balance_title: '剩余本金趋势（现状 vs 最优）',
+          accordion_schedule_title: '展开每月还款明细表（本金/利息/余额）',
+          label_schedule_plan: '查看方案：',
+          th_month: '月',
+          th_date: '年月',
+          th_payment: '总还款',
+          th_principal: '偿还本金',
+          th_interest: '利息',
+          th_balance: '期末余额',
+          btn_csv: '导出 CSV',
+          btn_print: 'A4 打印 / PDF',
+          btn_copy_result: '复制结果',
+          btn_share: '分享链接',
+          result_disclaimer: '※说明：按月利率=年利率÷12估算，先付利息再还本金。维持现状假设最低月供固定不变。',
+          art1_title: '雪球法与雪崩法的区别',
+          art1_p1: '同时有多笔贷款时，合理安排还款顺序可以大幅节省利息。',
+          art1_li1: '<strong>雪球法：</strong>优先还清余额最小的贷款，快速获得成就感。',
+          art1_li2: '<strong>雪崩法：</strong>优先还清利率最高的贷款，总利息最低。',
+          art1_p2: '每还清一笔后，将腾出的月供自动滚入下一笔贷款是成功关键。',
+          art2_title: '债务整合避坑指南',
+          art2_p1: '合并贷款前请务必注意以下三点：',
+          art2_li1: '<strong>计入初期手续费：</strong>手续费过高可能抵消降息收益。',
+          art2_li2: '<strong>排除低息贷款：</strong>仅整合高息债务，低息贷款建议保持原状。',
+          art2_li3: '<strong>注意还款期限：</strong>拉长期限可能增加总利息支出。',
+          faq_title: '常见问题（FAQ）',
+          faq_q1: '我的数据会上传到服务器吗？',
+          faq_a1: '不会。所有计算均在浏览器本地完成，数据仅保存在LocalStorage中。',
+          faq_q2: '为什么提示无法还清？',
+          faq_a2: '月供低于首月利息时本金不会减少，请增加额外还款额。',
+          faq_q3: '可以打印或导出Excel吗？',
+          faq_a3: '可以，支持带BOM的UTF-8 CSV导出与A4打印优化布局。',
+          faq_q4: '分享文案会暴露我的负债余额吗？',
+          faq_a4: '自动生成的分享文案会隐藏余额，仅展示节省的利息和预计还清年月。',
+          privacy_link: '隐私政策',
+          contact_link: '联系邮箱：kasimayu@orion.ocn.ne.jp',
+          footer_disclaimer: '免责声明：本工具仅提供估算结果，不构成任何金融或法律建议。',
+          toast_copied: '已复制结果',
+          toast_url_copied: '已复制分享链接和文案',
+          toast_csv_done: 'CSV 已下载',
+          toast_cleared: '已清空数据',
+          toast_max_loans: '最多支持10笔贷款',
+          default_loan_name: '贷款 {n}',
+          share_text_fmt: '还款计划：使用{plan}可节省利息{saved}，预计{date}全部还清！'
+        },
+        ko: {
+          meta_title: '빠른 대출 상환 및 대환 통합 계산기｜가입 없이 무료 4가지 비교',
+          app_title: '빠른 대출 상환 및 대환 통합 계산기',
+          app_subtitle: '가입 없음·서버 전송 없음. 현재 유지·눈덩이·눈사태·통합 대환 4가지 즉시 비교',
+          label_lang: '언어',
+          label_currency: '통화',
+          print_memo_label: '메모 (인쇄/필기용):',
+          disclaimer_banner: '🔒 모든 입력값은 브라우저(LocalStorage)에만 저장되며 외부 서버로 전송되지 않습니다. 월이율=연이율÷12 기준의 추정치입니다.',
+          sec_loans_title: '현재 대출 내역 입력 (최대 10건)',
+          btn_add_loan: '+ 대출 추가',
+          btn_load_sample: '샘플 불러오기',
+          btn_clear_all: '전체 삭제',
+          col_consol: '통합',
+          col_name: '대출명',
+          col_balance: '현재 잔액',
+          col_apr: '연이율 (%)',
+          col_minpay: '월 최소상환액',
+          sum_balance_label: '총 잔액: ',
+          sum_minpay_label: '월 최소상환액 합계: ',
+          sum_consol_count_label: '통합 대상: ',
+          sec_settings_title: '매월 추가 상환 및 대환 통합 설정',
+          label_extra_pay: '매월 추가 상환액',
+          help_extra_pay: '눈덩이·눈사태·대환 통합 플랜에 모두 자동 합산됩니다.',
+          label_consol_settings: '대환 통합 조건',
+          label_consol_apr: '예상 연이율 (%)',
+          label_consol_fee: '초기 수수료',
+          help_consol_settings: '체크된 대출만 합산하고 수수료를 더해 계산합니다.',
+          sec_results_title: '4가지 상환 플랜 비교 및 결론',
+          badge_best_plan: '최저 비용 플랜 자동 판정',
+          plan_base: '0. 현재 유지',
+          plan_snowball: '① 눈덩이 (소액 우선)',
+          plan_avalanche: '② 눈사태 (고금리 우선)',
+          plan_consol: '③ 대환 통합',
+          metric_months: '완납 기간',
+          metric_date: '완납 예정일',
+          metric_interest: '총 이자(수수료 포함)',
+          metric_saved: '현재 대비 절약액',
+          unit_months: '개월',
+          unit_years_months: '{y}년 {m}개월',
+          badge_cheapest: '최저',
+          msg_unpayable: '완납 불가 (600개월 초과)',
+          warn_loop: '⚠️ 주의: 첫 달 이자보다 상환액이 적은 대출이 있어 600개월에서 계산을 중단했습니다.',
+          warn_consol_loss: '⚠️ 주의: 현재 대환 설정(수수료 포함)에서는 총 상환액이 {diff} 증가합니다.',
+          warn_no_consol: 'ℹ️ 통합 대상 대출이 선택되지 않았습니다. 1건 이상 체크해 주세요.',
+          conclusion_best: '{plan}이 가장 유리: 현재보다 이자 {saved} 절약·{months}개월 단축 (완납: {date})',
+          conclusion_tie: '현재 유지와 동일합니다. 추가 상환액이나 대환 금리를 조정해 보세요.',
+          conclusion_empty: '대출을 1건 이상 입력하면 비교 결과가 표시됩니다.',
+          milestone_fmt: '🏁 첫 목표 달성: "{name}" 완납 ({m}개월차 / {date})',
+          chart_interest_title: '총 이자 비교 (낮을수록 유리)',
+          chart_balance_title: '잔액 추이 (현재 유지 vs 최적)',
+          accordion_schedule_title: '월별 상환 스케줄표 열기',
+          label_schedule_plan: '표시 플랜: ',
+          th_month: '월',
+          th_date: '년월',
+          th_payment: '총 상환액',
+          th_principal: '원금',
+          th_interest: '이자',
+          th_balance: '잔액',
+          btn_csv: 'CSV 내보내기',
+          btn_print: 'A4 인쇄 / PDF',
+          btn_copy_result: '결과 복사',
+          btn_share: '공유 URL',
+          result_disclaimer: '※가정: 월이율=연이율÷12 추정 모델이며, 이자→원금 순서로 충당됩니다.',
+          art1_title: '눈덩이 vs 눈사태 상환 전략 비교',
+          art1_p1: '여러 대출이 있을 때 상환 순서를 정하면 이자를 크게 줄일 수 있습니다.',
+          art1_li1: '<strong>눈덩이:</strong> 잔액이 적은 것부터 완납해 동기 부여에 유리합니다.',
+          art1_li2: '<strong>눈사태:</strong> 금리가 높은 것부터 완납해 이자를 가장 많이 아낍니다.',
+          art1_p2: '완납된 대출의 월 상환액을 다음 대출에 자동으로 얹어 갚는 것이 핵심입니다.',
+          art2_title: '대환 통합 시 주의할 점',
+          art2_p1: '통합 전 아래 세 가지를 반드시 확인하세요.',
+          art2_li1: '<strong>수수료 포함 비교:</strong> 초기 수수료가 이자 절약액을 넘지 않는지 확인하세요.',
+          art2_li2: '<strong>저금리 대출 제외:</strong> 고금리 대출만 체크해 통합하는 것이 유리합니다.',
+          art2_li3: '<strong>기간 장기화 주의:</strong> 상환 기간이 길어지면 총 이자가 늘 수 있습니다.',
+          faq_title: '자주 묻는 질문 (FAQ)',
+          faq_q1: '입력 데이터가 서버로 전송되나요?',
+          faq_a1: '아니요. 브라우저 내부(LocalStorage)에만 저장됩니다.',
+          faq_q2: '완납 불가 경고는 왜 뜨나요?',
+          faq_a2: '상환액이 첫 달 이자 이하이기 때문입니다. 추가 상환액을 늘려 보세요.',
+          faq_q3: '인쇄나 엑셀 저장이 가능한가요?',
+          faq_a3: '네, UTF-8 BOM CSV 및 A4 인쇄 레이아웃을 지원합니다.',
+          faq_q4: '공유 시 잔액이 노출되나요?',
+          faq_a4: 'SNS 공유 텍스트에는 잔액 없이 절약 이자와 완납 예정일만 표시됩니다.',
+          privacy_link: '개인정보처리방침',
+          contact_link: '문의: kasimayu@orion.ocn.ne.jp',
+          footer_disclaimer: '면책 조항: 본 도구는 추정 계산을 제공하며 금융·법률 자문이 아닙니다.',
+          toast_copied: '결과가 복사되었습니다',
+          toast_url_copied: '공유 URL과 문구가 복사되었습니다',
+          toast_csv_done: 'CSV 다운로드 완료',
+          toast_cleared: '데이터가 삭제되었습니다',
+          toast_max_loans: '최대 10건까지 입력 가능합니다',
+          default_loan_name: '대출 {n}',
+          share_text_fmt: '상환 시뮬레이션: {plan}으로 이자 {saved} 절약, {date} 완납 예정!'
+        }
+,
+        es: {
+          meta_title: 'Calculadora Rápida de Pago de Deudas y Consolidación Gratis',
+          app_title: 'Calculadora Rápida de Pago de Deudas',
+          app_subtitle: 'Gratis, sin registro y guardado local. Compara Actual, Bola de Nieve, Avalancha y Consolidación.',
+          label_lang: 'Idioma',
+          label_currency: 'Moneda',
+          print_memo_label: 'Notas (para imprimir / escribir):',
+          disclaimer_banner: '🔒 Todos los datos se guardan localmente en tu navegador (LocalStorage) sin enviarse a ningún servidor. Cálculo estimado (tasa mensual = TAE ÷ 12).',
+          sec_loans_title: 'Ingresa tus deudas actuales (hasta 10)',
+          btn_add_loan: '+ Agregar deuda',
+          btn_load_sample: 'Cargar ejemplo',
+          btn_clear_all: 'Limpiar todo',
+          col_consol: 'Consolidar',
+          col_name: 'Nombre',
+          col_balance: 'Saldo actual',
+          col_apr: 'TAE (%)',
+          col_minpay: 'Pago mín./mes',
+          sum_balance_label: 'Saldo total: ',
+          sum_minpay_label: 'Pago mínimo total/mes: ',
+          sum_consol_count_label: 'Para consolidar: ',
+          sec_settings_title: 'Pago extra mensual y ajustes de consolidación',
+          label_extra_pay: 'Pago extra mensual',
+          help_extra_pay: 'Se suma a los pagos mínimos en Bola de Nieve, Avalancha y Consolidación.',
+          label_consol_settings: 'Condiciones de consolidación',
+          label_consol_apr: 'TAE estimada (%)',
+          label_consol_fee: 'Comisión inicial',
+          help_consol_settings: 'Solo se combinan las deudas marcadas (con comisión añadida). Las demás se pagan en paralelo.',
+          sec_results_title: 'Comparación de 4 planes y resumen',
+          badge_best_plan: 'Mejor plan detectado',
+          plan_base: '0. Actual',
+          plan_snowball: '1. Bola de Nieve (menor saldo)',
+          plan_avalanche: '2. Avalancha (mayor interés)',
+          plan_consol: '3. Consolidación',
+          metric_months: 'Tiempo total',
+          metric_date: 'Fecha libre de deudas',
+          metric_interest: 'Intereses + comisiones',
+          metric_saved: 'Ahorro vs actual',
+          unit_months: ' meses',
+          unit_years_months: '{y}a {m}m',
+          badge_cheapest: 'MEJOR',
+          msg_unpayable: 'Impago (>600 meses)',
+          warn_loop: '⚠️ Atención: algún pago no cubre el interés del primer mes (límite de seguridad: 600 meses). Aumenta el pago extra.',
+          warn_consol_loss: '⚠️ Atención: con esta consolidación el costo total aumenta en {diff}. Revisa la tasa o las comisiones.',
+          warn_no_consol: 'ℹ️ No hay deudas marcadas para consolidar. Marca al menos una.',
+          conclusion_best: '{plan} es el más barato: ahorra {saved} en intereses y termina {months} meses antes ({date})',
+          conclusion_tie: 'Igual al plan actual. Prueba añadir un pago extra mensual.',
+          conclusion_empty: 'Agrega al menos una deuda para ver la comparación.',
+          milestone_fmt: '🏁 Primer hito: "{name}" liquidada primero (Mes {m} / {date})',
+          chart_interest_title: 'Comparación de intereses totales (menor es mejor)',
+          chart_balance_title: 'Evolución del saldo (Actual vs Mejor)',
+          accordion_schedule_title: 'Abrir tabla mensual de amortización',
+          label_schedule_plan: 'Plan: ',
+          th_month: 'Mes',
+          th_date: 'Fecha',
+          th_payment: 'Pago',
+          th_principal: 'Capital',
+          th_interest: 'Interés',
+          th_balance: 'Saldo final',
+          btn_csv: 'Exportar CSV',
+          btn_print: 'Imprimir A4 / PDF',
+          btn_copy_result: 'Copiar resumen',
+          btn_share: 'Compartir URL',
+          result_disclaimer: '*Supuestos: tasa mensual = TAE ÷ 12. Los pagos cubren primero intereses y luego capital.',
+          art1_title: 'Diferencia entre Bola de Nieve y Avalancha',
+          art1_p1: 'Comparar el orden de pago te permite reducir intereses y salir antes de deudas.',
+          art1_li1: '<strong>Bola de Nieve:</strong> liquida primero el saldo más pequeño para motivarte.',
+          art1_li2: '<strong>Avalancha:</strong> prioriza la tasa más alta para minimizar el interés total.',
+          art1_p2: 'En ambos casos, el pago liberado se suma automáticamente a la siguiente deuda.',
+          art2_title: 'Precauciones al consolidar deudas',
+          art2_p1: 'Revisa estos tres puntos antes de unificar tus préstamos:',
+          art2_li1: '<strong>Incluye comisiones iniciales:</strong> pueden anular el ahorro en intereses.',
+          art2_li2: '<strong>Excluye deudas con bajo interés:</strong> consolida solo las más caras.',
+          art2_li3: '<strong>Cuida el plazo:</strong> extender demasiado el plazo encarece el total.',
+          faq_title: 'Preguntas frecuentes (FAQ)',
+          faq_q1: '¿Se envían mis datos a algún servidor?',
+          faq_a1: 'No, todo se guarda localmente en tu navegador (LocalStorage).',
+          faq_q2: '¿Qué significa el aviso de impago?',
+          faq_a2: 'Tu pago mensual es igual o menor al interés del primer mes.',
+          faq_q3: '¿Puedo imprimir o exportar a Excel?',
+          faq_a3: 'Sí, incluye exportación CSV (UTF-8 con BOM) e impresión A4.',
+          faq_q4: '¿Compartir oculta mis saldos?',
+          faq_a4: 'El texto automático para redes oculta saldos y muestra solo ahorro y fecha.',
+          privacy_link: 'Política de privacidad',
+          contact_link: 'Contacto: kasimayu@orion.ocn.ne.jp',
+          footer_disclaimer: 'Aviso: cálculos estimados solo con fines informativos; no constituye asesoramiento financiero ni legal.',
+          toast_copied: 'Resumen copiado',
+          toast_url_copied: 'URL y texto copiados',
+          toast_csv_done: 'CSV descargado',
+          toast_cleared: 'Datos eliminados',
+          toast_max_loans: 'Máximo 10 deudas',
+          default_loan_name: 'Deuda {n}',
+          share_text_fmt: 'Plan de pago: con {plan} ahorro {saved} en intereses y termino en {date}.'
+        },
+        pt: {
+          meta_title: 'Calculadora Rápida de Quitação de Dívidas e Consolidação',
+          app_title: 'Calculadora Rápida de Quitação de Dívidas',
+          app_subtitle: 'Grátis, sem cadastro e local. Compare Atual, Bola de Neve, Avalanche e Consolidação.',
+          label_lang: 'Idioma',
+          label_currency: 'Moeda',
+          print_memo_label: 'Notas (impressão / escrita):',
+          disclaimer_banner: '🔒 Todos os dados ficam apenas no seu navegador (LocalStorage). Cálculo estimado (juros mensais = taxa anual ÷ 12).',
+          sec_loans_title: 'Informe suas dívidas atuais (até 10)',
+          btn_add_loan: '+ Adicionar dívida',
+          btn_load_sample: 'Carregar exemplo',
+          btn_clear_all: 'Limpar tudo',
+          col_consol: 'Unificar',
+          col_name: 'Nome',
+          col_balance: 'Saldo atual',
+          col_apr: 'Taxa anual (%)',
+          col_minpay: 'Pagamento mín./mês',
+          sum_balance_label: 'Saldo total: ',
+          sum_minpay_label: 'Mínimo total/mês: ',
+          sum_consol_count_label: 'Para unificar: ',
+          sec_settings_title: 'Pagamento extra mensal e consolidação',
+          label_extra_pay: 'Pagamento extra mensal',
+          help_extra_pay: 'Somado automaticamente em Bola de Neve, Avalanche e Consolidação.',
+          label_consol_settings: 'Condições de consolidação',
+          label_consol_apr: 'Taxa estimada (%)',
+          label_consol_fee: 'Taxa inicial / custos',
+          help_consol_settings: 'Apenas dívidas marcadas são somadas com custos iniciais.',
+          sec_results_title: 'Comparação dos 4 planos e resumo',
+          badge_best_plan: 'Melhor plano detectado',
+          plan_base: '0. Atual',
+          plan_snowball: '1. Bola de Neve (menor saldo)',
+          plan_avalanche: '2. Avalanche (maior juros)',
+          plan_consol: '3. Consolidação',
+          metric_months: 'Prazo',
+          metric_date: 'Data de quitação',
+          metric_interest: 'Juros + taxas',
+          metric_saved: 'Economia vs atual',
+          unit_months: ' meses',
+          unit_years_months: '{y}a {m}m',
+          badge_cheapest: 'MELHOR',
+          msg_unpayable: 'Impagável (>600 meses)',
+          warn_loop: '⚠️ Atenção: algum pagamento não cobre os juros do 1º mês (limite de 600 meses).',
+          warn_consol_loss: '⚠️ Atenção: a consolidação aumenta o custo total em {diff}.',
+          warn_no_consol: 'ℹ️ Nenhuma dívida marcada para consolidar.',
+          conclusion_best: '{plan} é mais barato: economize {saved} em juros e termine {months} meses antes ({date})',
+          conclusion_tie: 'Igual ao plano atual. Experimente adicionar um pagamento extra.',
+          conclusion_empty: 'Adicione ao menos uma dívida para comparar.',
+          milestone_fmt: '🏁 1º marco: "{name}" quitada primeiro (Mês {m} / {date})',
+          chart_interest_title: 'Comparação de juros totais (menor é melhor)',
+          chart_balance_title: 'Evolução do saldo (Atual vs Melhor)',
+          accordion_schedule_title: 'Abrir tabela mensal de amortização',
+          label_schedule_plan: 'Plano: ',
+          th_month: 'Mês',
+          th_date: 'Data',
+          th_payment: 'Pagamento',
+          th_principal: 'Principal',
+          th_interest: 'Juros',
+          th_balance: 'Saldo final',
+          btn_csv: 'Exportar CSV',
+          btn_print: 'Imprimir A4 / PDF',
+          btn_copy_result: 'Copiar resumo',
+          btn_share: 'Compartilhar URL',
+          result_disclaimer: '*Premissas: taxa mensal = anual ÷ 12. Juros pagos antes do principal.',
+          art1_title: 'Diferença entre Bola de Neve e Avalanche',
+          art1_p1: 'Escolher a ordem correta reduz juros e acelera a quitação.',
+          art1_li1: '<strong>Bola de Neve:</strong> quita o menor saldo primeiro para ganhar motivação.',
+          art1_li2: '<strong>Avalanche:</strong> prioriza o maior juros para economizar mais.',
+          art1_p2: 'O valor liberado de uma dívida quitada é somado à próxima automaticamente.',
+          art2_title: 'Cuidados ao consolidar dívidas',
+          art2_p1: 'Confira estes três pontos antes de unificar:',
+          art2_li1: '<strong>Inclua taxas iniciais:</strong> custos podem anular a economia.',
+          art2_li2: '<strong>Exclua juros baixos:</strong> unifique apenas dívidas caras.',
+          art2_li3: '<strong>Evite prazos muito longos:</strong> prazos longos aumentam os juros totais.',
+          faq_title: 'Perguntas frequentes (FAQ)',
+          faq_q1: 'Meus dados vão para algum servidor?',
+          faq_a1: 'Não, tudo fica salvo no navegador (LocalStorage).',
+          faq_q2: 'Por que apareceu aviso de impagável?',
+          faq_a2: 'O pagamento mensal é menor ou igual aos juros do 1º mês.',
+          faq_q3: 'Posso imprimir ou abrir no Excel?',
+          faq_a3: 'Sim, há exportação CSV (UTF-8 BOM) e impressão A4.',
+          faq_q4: 'O compartilhamento mostra meu saldo?',
+          faq_a4: 'O texto gerado oculta saldos e mostra apenas economia e data.',
+          privacy_link: 'Política de Privacidade',
+          contact_link: 'Contato: kasimayu@orion.ocn.ne.jp',
+          footer_disclaimer: 'Aviso: simulação estimada apenas informativa; não é aconselhamento financeiro.',
+          toast_copied: 'Resumo copiado',
+          toast_url_copied: 'URL e texto copiados',
+          toast_csv_done: 'CSV baixado',
+          toast_cleared: 'Dados limpos',
+          toast_max_loans: 'Máximo de 10 dívidas',
+          default_loan_name: 'Dívida {n}',
+          share_text_fmt: 'Plano de quitação: com {plan} economizo {saved} e quito em {date}!'
+        },
+        fr: {
+          meta_title: 'Calculateur Rapide de Remboursement de Dettes et Rachat',
+          app_title: 'Calculateur Rapide de Remboursement de Dettes',
+          app_subtitle: 'Gratuit, sans inscription et local. Comparez Actuel, Boule de neige, Avalanche et Rachat.',
+          label_lang: 'Langue',
+          label_currency: 'Devise',
+          print_memo_label: 'Notes (impression) :',
+          disclaimer_banner: '🔒 Données stockées uniquement dans votre navigateur (LocalStorage). Calcul estimatif (taux mensuel = taux annuel ÷ 12).',
+          sec_loans_title: 'Saisissez vos dettes actuelles (max 10)',
+          btn_add_loan: '+ Ajouter',
+          btn_load_sample: 'Exemple',
+          btn_clear_all: 'Tout effacer',
+          col_consol: 'Racheter',
+          col_name: 'Nom',
+          col_balance: 'Solde actuel',
+          col_apr: 'Taux (%)',
+          col_minpay: 'Mensualité min.',
+          sum_balance_label: 'Solde total : ',
+          sum_minpay_label: 'Mensualités min. : ',
+          sum_consol_count_label: 'Sélectionnées : ',
+          sec_settings_title: 'Paiement supplémentaire et rachat de crédits',
+          label_extra_pay: 'Paiement supplémentaire mensuel',
+          help_extra_pay: 'Ajouté automatiquement aux plans Boule de neige, Avalanche et Rachat.',
+          label_consol_settings: 'Conditions du rachat',
+          label_consol_apr: 'Taux estimé (%)',
+          label_consol_fee: 'Frais initiaux',
+          help_consol_settings: 'Seules les dettes cochées sont regroupées avec les frais ajoutés.',
+          sec_results_title: 'Comparaison des 4 plans et résumé',
+          badge_best_plan: 'Meilleur plan détecté',
+          plan_base: '0. Actuel',
+          plan_snowball: '1. Boule de neige (petit solde)',
+          plan_avalanche: '2. Avalanche (taux élevé)',
+          plan_consol: '3. Rachat',
+          metric_months: 'Durée',
+          metric_date: 'Date de fin',
+          metric_interest: 'Intérêts + frais',
+          metric_saved: 'Économie vs actuel',
+          unit_months: ' mois',
+          unit_years_months: '{y}a {m}m',
+          badge_cheapest: 'TOP',
+          msg_unpayable: 'Insolvable (>600 mois)',
+          warn_loop: '⚠️ Attention : une mensualité ne couvre pas les intérêts du 1er mois (arrêt à 600 mois).',
+          warn_consol_loss: '⚠️ Attention : ce rachat augmente le coût total de {diff}.',
+          warn_no_consol: 'ℹ️ Aucune dette cochée pour le rachat.',
+          conclusion_best: '{plan} est le moins cher : économisez {saved} et gagnez {months} mois ({date})',
+          conclusion_tie: 'Identique au plan actuel. Essayez un paiement supplémentaire.',
+          conclusion_empty: 'Ajoutez au moins une dette pour comparer.',
+          milestone_fmt: '🏁 1er cap : "{name}" soldée en premier (Mois {m} / {date})',
+          chart_interest_title: 'Comparaison des intérêts totaux',
+          chart_balance_title: 'Évolution du solde (Actuel vs Meilleur)',
+          accordion_schedule_title: 'Ouvrir le tableau d’amortissement mensuel',
+          label_schedule_plan: 'Plan : ',
+          th_month: 'Mois',
+          th_date: 'Date',
+          th_payment: 'Paiement',
+          th_principal: 'Capital',
+          th_interest: 'Intérêts',
+          th_balance: 'Solde final',
+          btn_csv: 'Exporter CSV',
+          btn_print: 'Imprimer A4 / PDF',
+          btn_copy_result: 'Copier',
+          btn_share: 'Partager URL',
+          result_disclaimer: '*Hypothèses : taux mensuel = taux annuel ÷ 12. Intérêts payés avant le capital.',
+          art1_title: 'Boule de neige vs Avalanche',
+          art1_p1: 'L’ordre de remboursement réduit fortement les intérêts totaux.',
+          art1_li1: '<strong>Boule de neige :</strong> le plus petit solde d’abord pour la motivation.',
+          art1_li2: '<strong>Avalanche :</strong> le taux le plus élevé d’abord pour minimiser les intérêts.',
+          art1_p2: 'La mensualité libérée est automatiquement reportée sur la dette suivante.',
+          art2_title: 'Précautions pour un rachat de crédits',
+          art2_p1: 'Vérifiez ces trois points avant de regrouper vos prêts :',
+          art2_li1: '<strong>Incluez les frais initiaux :</strong> ils peuvent annuler le gain.',
+          art2_li2: '<strong>Gardez les taux bas :</strong> ne rachetez que les dettes coûteuses.',
+          art2_li3: '<strong>Attention à la durée :</strong> allonger la durée augmente les intérêts.',
+          faq_title: 'Questions fréquentes (FAQ)',
+          faq_q1: 'Mes données sont-elles envoyées ?',
+          faq_a1: 'Non, tout reste en local (LocalStorage).',
+          faq_q2: 'Pourquoi l’alerte insolvable ?',
+          faq_a2: 'Votre mensualité est inférieure ou égale aux intérêts du 1er mois.',
+          faq_q3: 'Puis-je imprimer ou exporter ?',
+          faq_a3: 'Oui, CSV (UTF-8 BOM) et impression A4 disponibles.',
+          faq_q4: 'Le partage montre-t-il mes soldes ?',
+          faq_a4: 'Le texte généré masque les soldes et affiche l’économie et la date.',
+          privacy_link: 'Politique de confidentialité',
+          contact_link: 'Contact : kasimayu@orion.ocn.ne.jp',
+          footer_disclaimer: 'Avertissement : estimations informatives uniquement, pas un conseil financier.',
+          toast_copied: 'Résumé copié',
+          toast_url_copied: 'URL et texte copiés',
+          toast_csv_done: 'CSV téléchargé',
+          toast_cleared: 'Données effacées',
+          toast_max_loans: 'Maximum 10 dettes',
+          default_loan_name: 'Dette {n}',
+          share_text_fmt: 'Avec {plan}, j’économise {saved} d’intérêts (fin prévue : {date}) !'
+        },
+        de: {
+          meta_title: 'Schneller Schuldenrechner & Umschuldungsvergleich (Gratis)',
+          app_title: 'Schneller Schulden- & Umschuldungsrechner',
+          app_subtitle: 'Kostenlos, ohne Anmeldung, lokal gespeichert. Aktuell, Schneeball, Lawine & Umschuldung.',
+          label_lang: 'Sprache',
+          label_currency: 'Währung',
+          print_memo_label: 'Notizen (Druck):',
+          disclaimer_banner: '🔒 Alle Daten bleiben lokal im Browser (LocalStorage). Schätzung auf Basis (Jahreszins ÷ 12).',
+          sec_loans_title: 'Aktuelle Schulden eingeben (max. 10)',
+          btn_add_loan: '+ Hinzufügen',
+          btn_load_sample: 'Beispiel',
+          btn_clear_all: 'Alles löschen',
+          col_consol: 'Bündeln',
+          col_name: 'Name',
+          col_balance: 'Restschuld',
+          col_apr: 'Zins (%)',
+          col_minpay: 'Mindestrate/Mt.',
+          sum_balance_label: 'Gesamtschuld: ',
+          sum_minpay_label: 'Mindestraten/Mt.: ',
+          sum_consol_count_label: 'Ausgewählt: ',
+          sec_settings_title: 'Sondertilgung & Umschuldung',
+          label_extra_pay: 'Monatliche Sondertilgung',
+          help_extra_pay: 'Wird bei Schneeball, Lawine und Umschuldung addiert.',
+          label_consol_settings: 'Umschuldungsbedingungen',
+          label_consol_apr: 'Erwarteter Zins (%)',
+          label_consol_fee: 'Abschlussgebühr',
+          help_consol_settings: 'Nur markierte Schulden werden inkl. Gebühr gebündelt.',
+          sec_results_title: '4-Plan-Vergleich & Fazit',
+          badge_best_plan: 'Bester Plan erkannt',
+          plan_base: '0. Aktuell',
+          plan_snowball: '1. Schneeball (kleinster Saldo)',
+          plan_avalanche: '2. Lawine (höchster Zins)',
+          plan_consol: '3. Umschuldung',
+          metric_months: 'Laufzeit',
+          metric_date: 'Schuldenfrei am',
+          metric_interest: 'Zinsen + Gebühren',
+          metric_saved: 'Ersparnis vs. Aktuell',
+          unit_months: ' Mt.',
+          unit_years_months: '{y}J {m}M',
+          badge_cheapest: 'BESTE',
+          msg_unpayable: 'Nicht tilgbar (>600 Mt.)',
+          warn_loop: '⚠️ Achtung: Rate deckt die Zinsen im 1. Monat nicht (Stopp bei 600 Monaten).',
+          warn_consol_loss: '⚠️ Achtung: Umschuldung erhöht die Gesamtkosten um {diff}.',
+          warn_no_consol: 'ℹ️ Keine Schulden zur Umschuldung markiert.',
+          conclusion_best: '{plan} am günstigsten: {saved} sparen und {months} Monate früher fertig ({date})',
+          conclusion_tie: 'Gleich wie aktuell. Erhöhen Sie die Sondertilgung.',
+          conclusion_empty: 'Fügen Sie mindestens eine Schuld hinzu.',
+          milestone_fmt: '🏁 Erster Meilenstein: "{name}" zuerst getilgt (Monat {m} / {date})',
+          chart_interest_title: 'Gesamtzinsen im Vergleich',
+          chart_balance_title: 'Restschuldverlauf (Aktuell vs. Bester)',
+          accordion_schedule_title: 'Monatlichen Tilgungsplan öffnen',
+          label_schedule_plan: 'Plan: ',
+          th_month: 'Mt.',
+          th_date: 'Datum',
+          th_payment: 'Rate',
+          th_principal: 'Tilgung',
+          th_interest: 'Zins',
+          th_balance: 'Restschuld',
+          btn_csv: 'CSV Export',
+          btn_print: 'A4 Drucken / PDF',
+          btn_copy_result: 'Kopieren',
+          btn_share: 'URL teilen',
+          result_disclaimer: '*Annahme: Monatszins = Jahreszins ÷ 12. Zinsen werden vor Tilgung gedeckt.',
+          art1_title: 'Schneeball vs. Lawine',
+          art1_p1: 'Die richtige Reihenfolge spart deutlich Zinsen.',
+          art1_li1: '<strong>Schneeball:</strong> kleinste Restschuld zuerst für schnelle Erfolge.',
+          art1_li2: '<strong>Lawine:</strong> höchster Zins zuerst für maximale Ersparnis.',
+          art1_p2: 'Freigewordene Raten fließen automatisch in die nächste Schuld.',
+          art2_title: 'Tipps zur Umschuldung',
+          art2_p1: 'Prüfen Sie diese drei Punkte vorab:',
+          art2_li1: '<strong>Gebühren einrechnen:</strong> Kosten können die Ersparnis aufzehren.',
+          art2_li2: '<strong>Niedrige Zinsen behalten:</strong> nur teure Kredite bündeln.',
+          art2_li3: '<strong>Laufzeit beachten:</strong> längere Laufzeiten erhöhen Gesamtzinsen.',
+          faq_title: 'Häufige Fragen (FAQ)',
+          faq_q1: 'Werden meine Daten übertragen?',
+          faq_a1: 'Nein, alles bleibt lokal im Browser (LocalStorage).',
+          faq_q2: 'Was bedeutet „Nicht tilgbar“?',
+          faq_a2: 'Die Rate ist kleiner oder gleich den Zinsen des ersten Monats.',
+          faq_q3: 'Kann ich drucken oder exportieren?',
+          faq_a3: 'Ja, CSV (UTF-8 BOM) und A4-Druck sind integriert.',
+          faq_q4: 'Werden beim Teilen Salden gezeigt?',
+          faq_a4: 'Der automatisch erzeugte Text verbirgt Salden.',
+          privacy_link: 'Datenschutz',
+          contact_link: 'Kontakt: kasimayu@orion.ocn.ne.jp',
+          footer_disclaimer: 'Hinweis: Unverbindliche Schätzung, keine Finanzberatung.',
+          toast_copied: 'Kopiert',
+          toast_url_copied: 'URL und Text kopiert',
+          toast_csv_done: 'CSV gespeichert',
+          toast_cleared: 'Daten gelöscht',
+          toast_max_loans: 'Maximal 10 Einträge',
+          default_loan_name: 'Kredit {n}',
+          share_text_fmt: 'Tilgungsplan: Mit {plan} spare ich {saved} Zinsen (fertig: {date})!'
+        }
+      };
+
+      let state = {
+        langMode: 'AUTO',
+        resolvedLang: 'ja',
+        currency: 'JPY',
+        extraPay: 10000,
+        consolApr: 9.8,
+        consolFee: 30000,
+        consolFeeType: 'amount',
+        loans: []
+      };
+
+      let lastResults = null;
+
+      function detectLang() {
+        const nav = (navigator.language || 'ja').toLowerCase();
+        if (nav.startsWith('ja')) return 'ja';
+        if (nav.startsWith('zh')) return 'zh';
+        if (nav.startsWith('ko')) return 'ko';
+        if (nav.startsWith('es')) return 'es';
+        if (nav.startsWith('pt')) return 'pt';
+        if (nav.startsWith('fr')) return 'fr';
+        if (nav.startsWith('de')) return 'de';
+        return 'en';
+      }
+
+      function t(key, vars) {
+        const dict = TRANSLATIONS[state.resolvedLang] || TRANSLATIONS.en;
+        let str = (dict[key] !== undefined ? dict[key] : TRANSLATIONS.en[key]) || key;
+        if (vars) {
+          Object.keys(vars).forEach(function (k) {
+            str = str.replace(new RegExp('\\{' + k + '\\}', 'g'), String(vars[k]));
+          });
+        }
+        return str;
+      }
+
+      function numSafe(v, minVal) {
+        const n = parseFloat(v);
+        if (!Number.isFinite(n)) return minVal !== undefined ? minVal : 0;
+        if (minVal !== undefined && n < minVal) return minVal;
+        return n;
+      }
+
+      function formatMoney(val) {
+        const meta = CURRENCY_META[state.currency] || CURRENCY_META.USD;
+        const rounded = Math.round(numSafe(val, 0));
+        return meta.symbol + rounded.toLocaleString(state.resolvedLang === 'ja' ? 'ja-JP' : 'en-US');
+      }
+
+      function addMonthsYM(months) {
+        const d = new Date();
+        d.setDate(1);
+        d.setMonth(d.getMonth() + months);
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        return state.resolvedLang === 'ja' ? (y + '年' + m + '月') : (y + '-' + m);
+      }
+
+      function formatDuration(months) {
+        if (months >= MAX_MONTHS) return t('msg_unpayable');
+        const y = Math.floor(months / 12);
+        const m = months % 12;
+        if (y > 0) return t('unit_years_months', { y: y, m: m });
+        return months + t('unit_months');
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(function () {
+          el.classList.remove('show');
+        }, 2200);
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            langMode: state.langMode,
+            currency: state.currency,
+            extraPay: state.extraPay,
+            consolApr: state.consolApr,
+            consolFee: state.consolFee,
+            consolFeeType: state.consolFeeType,
+            loans: state.loans
+          }));
+        } catch (e) {}
+      }
+
+      function loadStateFromQueryOrStorage() {
+        const params = new URLSearchParams(window.location.search);
+        if (params.has('d')) {
+          try {
+            state.currency = CURRENCY_META[params.get('c')] ? params.get('c') : 'JPY';
+            state.extraPay = numSafe(params.get('e'), 0);
+            state.consolApr = numSafe(params.get('ca'), 0);
+            state.consolFee = numSafe(params.get('cf'), 0);
+            state.consolFeeType = params.get('ct') === 'percent' ? 'percent' : 'amount';
+            const rows = params.get('d').split(';').slice(0, MAX_LOANS);
+            state.loans = rows.map(function (r, idx) {
+              const p = r.split(',');
+              return {
+                name: t('default_loan_name', { n: idx + 1 }),
+                balance: numSafe(p[0], 0),
+                apr: numSafe(p[1], 0),
+                minPay: numSafe(p[2], 0),
+                consol: p[3] === '1'
+              };
+            }).filter(function (x) { return x.balance > 0; });
+            return true;
+          } catch (e) {}
+        }
+
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.loans)) {
+              state.langMode = parsed.langMode || 'AUTO';
+              state.resolvedLang = state.langMode === 'AUTO' ? detectLang() : state.langMode;
+              state.currency = CURRENCY_META[parsed.currency] ? parsed.currency : 'JPY';
+              state.extraPay = numSafe(parsed.extraPay, 0);
+              state.consolApr = numSafe(parsed.consolApr, 0);
+              state.consolFee = numSafe(parsed.consolFee, 0);
+              state.consolFeeType = parsed.consolFeeType === 'percent' ? 'percent' : 'amount';
+              state.loans = parsed.loans.slice(0, MAX_LOANS).map(function (l) {
+                return {
+                  name: String(l.name || ''),
+                  balance: numSafe(l.balance, 0),
+                  apr: numSafe(l.apr, 0),
+                  minPay: numSafe(l.minPay, 0),
+                  consol: Boolean(l.consol)
+                };
+              });
+              return true;
+            }
+          }
+        } catch (e) {}
+        return false;
+      }
+
+      function applySampleData(lang) {
+        const sample = lang === 'ja' ? SAMPLES_BY_LANG.ja : SAMPLES_BY_LANG.en;
+        state.currency = sample.currency;
+        state.extraPay = sample.extraPay;
+        state.consolApr = sample.consolApr;
+        state.consolFee = sample.consolFee;
+        state.consolFeeType = sample.consolFeeType;
+        state.loans = sample.loans.map(function (l) { return Object.assign({}, l); });
+      }
+
+      function simulateStandard(rawLoans, mode, extraPay) {
+        const loans = rawLoans
+          .filter(function (l) { return numSafe(l.balance, 0) > 0; })
+          .map(function (l, i) {
+            return {
+              id: i,
+              name: l.name || t('default_loan_name', { n: i + 1 }),
+              balance: numSafe(l.balance, 0),
+              apr: numSafe(l.apr, 0),
+              minPay: numSafe(l.minPay, 0),
+              paidOffMonth: null
+            };
+          });
+
+        if (loans.length === 0) {
+          return { months: 0, totalInterest: 0, fees: 0, totalCost: 0, schedule: [], firstMilestone: null, hitCap: false };
+        }
+
+        const totalBudgetBase = loans.reduce(function (s, l) { return s + l.minPay; }, 0) + numSafe(extraPay, 0);
+        let totalInterest = 0;
+        let hitCap = false;
+        let firstMilestone = null;
+        const schedule = [];
+
+        for (let m = 1; m <= MAX_MONTHS; m++) {
+          let active = loans.filter(function (l) { return l.balance > 0.0001; });
+          if (active.length === 0) break;
+
+          let monthInterest = 0;
+          let monthPrincipal = 0;
+          let monthPayment = 0;
+
+          // 1. 利息計算
+          active.forEach(function (l) {
+            const r = l.apr / 100 / 12;
+            const interest = l.balance * r;
+            l._interest = interest;
+            monthInterest += interest;
+          });
+
+          if (mode === 'base') {
+            active.forEach(function (l) {
+              const due = l.balance + l._interest;
+              const pay = Math.min(due, Math.max(0, l.minPay));
+              const princ = pay - l._interest;
+              l.balance -= princ;
+              if (l.balance < 0.0001) {
+                l.balance = 0;
+                if (l.paidOffMonth === null) {
+                  l.paidOffMonth = m;
+                  if (!firstMilestone) firstMilestone = { name: l.name, month: m };
+                }
+              }
+              monthPayment += pay;
+              monthPrincipal += princ;
+            });
+          } else {
+            // 雪だるま式 / 雪崩式（ロールオーバーあり）
+            let budget = totalBudgetBase;
+            // まず最低返済額を各アクティブローンに充当
+            active.forEach(function (l) {
+              const due = l.balance + l._interest;
+              const pay = Math.min(due, Math.max(0, l.minPay));
+              l._paid = pay;
+              budget -= pay;
+            });
+            // 余剰予算（ロールオーバー分＋追加返済額）をターゲット順に充当
+            if (budget > 0) {
+              const ordered = active.slice().sort(function (a, b) {
+                if (mode === 'snowball') return a.balance - b.balance;
+                return b.apr - a.apr;
+              });
+              for (let i = 0; i < ordered.length && budget > 0.0001; i++) {
+                const l = ordered[i];
+                const remainingDue = Math.max(0, l.balance + l._interest - l._paid);
+                if (remainingDue > 0) {
+                  const add = Math.min(remainingDue, budget);
+                  l._paid += add;
+                  budget -= add;
+                }
+              }
+            }
+            active.forEach(function (l) {
+              const pay = l._paid || 0;
+              const princ = pay - l._interest;
+              l.balance -= princ;
+              if (l.balance < 0.0001) {
+                l.balance = 0;
+                if (l.paidOffMonth === null) {
+                  l.paidOffMonth = m;
+                  if (!firstMilestone) firstMilestone = { name: l.name, month: m };
+                }
+              }
+              monthPayment += pay;
+              monthPrincipal += princ;
+            });
+          }
+
+          totalInterest += monthInterest;
+          const endBal = loans.reduce(function (s, l) { return s + Math.max(0, l.balance); }, 0);
+          schedule.push({
+            month: m,
+            date: addMonthsYM(m),
+            payment: monthPayment,
+            principal: monthPrincipal,
+            interest: monthInterest,
+            balance: endBal
+          });
+
+          if (endBal <= 0.0001) break;
+          if (m === MAX_MONTHS) hitCap = true;
+        }
+
+        const months = schedule.length;
+        return {
+          months: months,
+          totalInterest: totalInterest,
+          fees: 0,
+          totalCost: totalInterest,
+          schedule: schedule,
+          firstMilestone: firstMilestone,
+          hitCap: hitCap
+        };
+      }
+
+      function simulateConsolidation(rawLoans, extraPay, consolApr, consolFee, consolFeeType) {
+        const valid = rawLoans.filter(function (l) { return numSafe(l.balance, 0) > 0; });
+        const targets = valid.filter(function (l) { return l.consol; });
+        if (valid.length === 0 || targets.length === 0) {
+          return { disabled: true, months: 0, totalInterest: 0, fees: 0, totalCost: 0, schedule: [], firstMilestone: null, hitCap: false };
+        }
+
+        const targetSum = targets.reduce(function (s, l) { return s + numSafe(l.balance, 0); }, 0);
+        const feeAmt = consolFeeType === 'percent' ? targetSum * (numSafe(consolFee, 0) / 100) : numSafe(consolFee, 0);
+
+        const simLoans = valid.filter(function (l) { return !l.consol; }).map(function (l, i) {
+          return {
+            name: l.name || t('default_loan_name', { n: i + 1 }),
+            balance: numSafe(l.balance, 0),
+            apr: numSafe(l.apr, 0),
+            minPay: numSafe(l.minPay, 0),
+            isConsol: false,
+            paidOffMonth: null
+          };
+        });
+
+        simLoans.push({
+          name: t('plan_consol'),
+          balance: targetSum + feeAmt,
+          apr: numSafe(consolApr, 0),
+          minPay: 0,
+          isConsol: true,
+          paidOffMonth: null
+        });
+
+        const totalBudget = valid.reduce(function (s, l) { return s + numSafe(l.minPay, 0); }, 0) + numSafe(extraPay, 0);
+        let totalInterest = 0;
+        let hitCap = false;
+        let firstMilestone = null;
+        const schedule = [];
+
+        for (let m = 1; m <= MAX_MONTHS; m++) {
+          const active = simLoans.filter(function (l) { return l.balance > 0.0001; });
+          if (active.length === 0) break;
+
+          let monthInterest = 0;
+          let monthPrincipal = 0;
+          let monthPayment = 0;
+          let budget = totalBudget;
+
+          active.forEach(function (l) {
+            const r = l.apr / 100 / 12;
+            l._interest = l.balance * r;
+            l._paid = 0;
+            monthInterest += l._interest;
+          });
+
+          // OFFの並行返済ローンにまず最低返済額を充当
+          active.filter(function (l) { return !l.isConsol; }).forEach(function (l) {
+            const due = l.balance + l._interest;
+            const pay = Math.min(due, Math.max(0, l.minPay));
+            l._paid = pay;
+            budget -= pay;
+          });
+
+          // 残予算をおまとめローンへ充当
+          const consolLoan = active.find(function (l) { return l.isConsol; });
+          if (consolLoan && budget > 0) {
+            const due = consolLoan.balance + consolLoan._interest;
+            const pay = Math.min(due, budget);
+            consolLoan._paid = pay;
+            budget -= pay;
+          }
+
+          // おまとめ完済後に余った予算があればOFFローンへ上乗せ
+          if (budget > 0.0001) {
+            active.filter(function (l) { return !l.isConsol; }).forEach(function (l) {
+              if (budget <= 0.0001) return;
+              const rem = Math.max(0, l.balance + l._interest - l._paid);
+              const add = Math.min(rem, budget);
+              l._paid += add;
+              budget -= add;
+            });
+          }
+
+          active.forEach(function (l) {
+            const pay = l._paid || 0;
+            const princ = pay - l._interest;
+            l.balance -= princ;
+            if (l.balance < 0.0001) {
+              l.balance = 0;
+              if (l.paidOffMonth === null) {
+                l.paidOffMonth = m;
+                if (!firstMilestone) firstMilestone = { name: l.name, month: m };
+              }
+            }
+            monthPayment += pay;
+            monthPrincipal += princ;
+          });
+
+          totalInterest += monthInterest;
+          const endBal = simLoans.reduce(function (s, l) { return s + Math.max(0, l.balance); }, 0);
+          schedule.push({
+            month: m,
+            date: addMonthsYM(m),
+            payment: monthPayment,
+            principal: monthPrincipal,
+            interest: monthInterest,
+            balance: endBal
+          });
+
+          if (endBal <= 0.0001) break;
+          if (m === MAX_MONTHS) hitCap = true;
+        }
+
+        return {
+          disabled: false,
+          months: schedule.length,
+          totalInterest: totalInterest,
+          fees: feeAmt,
+          totalCost: totalInterest + feeAmt,
+          schedule: schedule,
+          firstMilestone: firstMilestone,
+          hitCap: hitCap
+        };
+      }
+
+      function renderPresets() {
+        const meta = CURRENCY_META[state.currency] || CURRENCY_META.USD;
+        const container = document.getElementById('extraPresets');
+        container.innerHTML = '';
+        meta.presets.forEach(function (val) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'preset-btn' + (Math.round(state.extraPay) === val ? ' active' : '');
+          btn.textContent = val === 0 ? '0' : ('+' + meta.symbol + val.toLocaleString());
+          btn.addEventListener('click', function () {
+            state.extraPay = val;
+            document.getElementById('extraPayInput').value = val;
+            renderPresets();
+            calculateAndRender();
+            saveState();
+          });
+          container.appendChild(btn);
+        });
+      }
+
+      function renderLoans() {
+        const list = document.getElementById('loanList');
+        list.innerHTML = '';
+        state.loans.forEach(function (loan, idx) {
+          const row = document.createElement('div');
+          row.className = 'loan-row';
+
+          // Check
+          const cCheck = document.createElement('div');
+          cCheck.className = 'loan-cell loan-cell-center cell-check';
+          const chk = document.createElement('input');
+          chk.type = 'checkbox';
+          chk.checked = Boolean(loan.consol);
+          chk.setAttribute('aria-label', t('col_consol'));
+          chk.addEventListener('change', function () {
+            state.loans[idx].consol = chk.checked;
+            calculateAndRender();
+            saveState();
+          });
+          const lblCheck = document.createElement('span');
+          lblCheck.className = 'mobile-label';
+          lblCheck.textContent = t('col_consol');
+          cCheck.appendChild(chk);
+          cCheck.appendChild(lblCheck);
+
+          // Name
+          const cName = document.createElement('div');
+          cName.className = 'loan-cell cell-name';
+          const lName = document.createElement('span');
+          lName.className = 'mobile-label';
+          lName.textContent = t('col_name');
+          const iName = document.createElement('input');
+          iName.type = 'text';
+          iName.value = loan.name;
+          iName.placeholder = t('default_loan_name', { n: idx + 1 });
+          iName.addEventListener('input', function () {
+            state.loans[idx].name = iName.value;
+            calculateAndRender();
+            saveState();
+          });
+          cName.appendChild(lName);
+          cName.appendChild(iName);
+
+          // Balance
+          const cBal = document.createElement('div');
+          cBal.className = 'loan-cell';
+          const lBal = document.createElement('span');
+          lBal.className = 'mobile-label';
+          lBal.textContent = t('col_balance');
+          const iBal = document.createElement('input');
+          iBal.type = 'number';
+          iBal.min = '0';
+          iBal.step = 'any';
+          iBal.inputMode = 'decimal';
+          iBal.value = loan.balance;
+          iBal.addEventListener('focus', function () { this.select(); });
+          iBal.addEventListener('input', function () {
+            state.loans[idx].balance = numSafe(iBal.value, 0);
+            calculateAndRender();
+            saveState();
+          });
+          cBal.appendChild(lBal);
+          cBal.appendChild(iBal);
+
+          // APR
+          const cApr = document.createElement('div');
+          cApr.className = 'loan-cell';
+          const lApr = document.createElement('span');
+          lApr.className = 'mobile-label';
+          lApr.textContent = t('col_apr');
+          const iApr = document.createElement('input');
+          iApr.type = 'number';
+          iApr.min = '0';
+          iApr.max = '100';
+          iApr.step = '0.01';
+          iApr.inputMode = 'decimal';
+          iApr.value = loan.apr;
+          iApr.addEventListener('focus', function () { this.select(); });
+          iApr.addEventListener('input', function () {
+            state.loans[idx].apr = numSafe(iApr.value, 0);
+            calculateAndRender();
+            saveState();
+          });
+          cApr.appendChild(lApr);
+          cApr.appendChild(iApr);
+
+          // Min Pay
+          const cMin = document.createElement('div');
+          cMin.className = 'loan-cell';
+          const lMin = document.createElement('span');
+          lMin.className = 'mobile-label';
+          lMin.textContent = t('col_minpay');
+          const iMin = document.createElement('input');
+          iMin.type = 'number';
+          iMin.min = '0';
+          iMin.step = 'any';
+          iMin.inputMode = 'decimal';
+          iMin.value = loan.minPay;
+          iMin.addEventListener('focus', function () { this.select(); });
+          iMin.addEventListener('input', function () {
+            state.loans[idx].minPay = numSafe(iMin.value, 0);
+            calculateAndRender();
+            saveState();
+          });
+          cMin.appendChild(lMin);
+          cMin.appendChild(iMin);
+
+          // Delete
+          const cDel = document.createElement('div');
+          cDel.className = 'loan-cell loan-cell-center cell-del';
+          const bDel = document.createElement('button');
+          bDel.type = 'button';
+          bDel.className = 'btn-del-row';
+          bDel.textContent = '×';
+          bDel.setAttribute('aria-label', 'Delete');
+          bDel.addEventListener('click', function () {
+            state.loans.splice(idx, 1);
+            renderLoans();
+            calculateAndRender();
+            saveState();
+          });
+          cDel.appendChild(bDel);
+
+          row.appendChild(cCheck);
+          row.appendChild(cName);
+          row.appendChild(cBal);
+          row.appendChild(cApr);
+          row.appendChild(cMin);
+          row.appendChild(cDel);
+          list.appendChild(row);
+        });
+      }
+
+      function renderScheduleTable() {
+        const tbody = document.getElementById('scheduleTbody');
+        tbody.innerHTML = '';
+        if (!lastResults) return;
+        const planKey = document.getElementById('schedulePlanSelect').value;
+        const res = lastResults[planKey];
+        if (!res || !res.schedule || res.schedule.length === 0) return;
+
+        const frag = document.createDocumentFragment();
+        res.schedule.forEach(function (row) {
+          const tr = document.createElement('tr');
+          tr.innerHTML =
+            '<td>' + row.month + '</td>' +
+            '<td>' + row.date + '</td>' +
+            '<td>' + formatMoney(row.payment) + '</td>' +
+            '<td>' + formatMoney(row.principal) + '</td>' +
+            '<td>' + formatMoney(row.interest) + '</td>' +
+            '<td>' + formatMoney(row.balance) + '</td>';
+          frag.appendChild(tr);
+        });
+        tbody.appendChild(frag);
+      }
+
+      function calculateAndRender() {
+        const sumBal = state.loans.reduce(function (s, l) { return s + numSafe(l.balance, 0); }, 0);
+        const sumMin = state.loans.reduce(function (s, l) { return s + numSafe(l.minPay, 0); }, 0);
+        const consolCnt = state.loans.filter(function (l) { return numSafe(l.balance, 0) > 0 && l.consol; }).length;
+
+        document.getElementById('sumBalance').textContent = formatMoney(sumBal);
+        document.getElementById('sumMinPay').textContent = formatMoney(sumMin);
+        document.getElementById('sumConsolCount').textContent = consolCnt;
+
+        const base = simulateStandard(state.loans, 'base', 0);
+        const snowball = simulateStandard(state.loans, 'snowball', state.extraPay);
+        const avalanche = simulateStandard(state.loans, 'avalanche', state.extraPay);
+        const consol = simulateConsolidation(state.loans, state.extraPay, state.consolApr, state.consolFee, state.consolFeeType);
+
+        lastResults = { base: base, snowball: snowball, avalanche: avalanche, consol: consol };
+
+        // Warnings
+        const wLoop = document.getElementById('warningLoop');
+        if (base.hitCap || snowball.hitCap || avalanche.hitCap || (!consol.disabled && consol.hitCap)) {
+          wLoop.className = 'warning-box danger';
+          wLoop.textContent = t('warn_loop');
+        } else {
+          wLoop.className = 'warning-box';
+          wLoop.textContent = '';
+        }
+
+        const wNoConsol = document.getElementById('warningNoConsol');
+        if (sumBal > 0 && consol.disabled) {
+          wNoConsol.className = 'warning-box warn';
+          wNoConsol.textContent = t('warn_no_consol');
+        } else {
+          wNoConsol.className = 'warning-box';
+          wNoConsol.textContent = '';
+        }
+
+        const wConsolLoss = document.getElementById('warningConsolLoss');
+        if (sumBal > 0 && !consol.disabled && consol.totalCost > base.totalCost + 1) {
+          wConsolLoss.className = 'warning-box warn';
+          wConsolLoss.textContent = t('warn_consol_loss', { diff: formatMoney(consol.totalCost - base.totalCost) });
+        } else {
+          wConsolLoss.className = 'warning-box';
+          wConsolLoss.textContent = '';
+        }
+
+        // Determine Best Plan
+        const candidates = [
+          { key: 'base', label: t('plan_base'), res: base },
+          { key: 'snowball', label: t('plan_snowball'), res: snowball },
+          { key: 'avalanche', label: t('plan_avalanche'), res: avalanche }
+        ];
+        if (!consol.disabled) {
+          candidates.push({ key: 'consol', label: t('plan_consol'), res: consol });
+        }
+
+        let best = candidates[0];
+        candidates.forEach(function (c) {
+          if (c.res.totalCost < best.res.totalCost - 0.5) best = c;
+          else if (Math.abs(c.res.totalCost - best.res.totalCost) <= 0.5 && c.res.months < best.res.months) best = c;
+        });
+
+        const conclusionText = document.getElementById('conclusionText');
+        const milestoneText = document.getElementById('milestoneText');
+        if (sumBal <= 0) {
+          conclusionText.textContent = t('conclusion_empty');
+          milestoneText.style.display = 'none';
+        } else {
+          const saved = Math.max(0, base.totalCost - best.res.totalCost);
+          const mDiff = Math.max(0, base.months - best.res.months);
+          if (saved > 1 || mDiff > 0) {
+            conclusionText.textContent = t('conclusion_best', {
+              plan: best.label,
+              saved: formatMoney(saved),
+              months: mDiff,
+              date: addMonthsYM(best.res.months)
+            });
+          } else {
+            conclusionText.textContent = t('conclusion_tie');
+          }
+          if (best.res.firstMilestone) {
+            milestoneText.style.display = 'inline-flex';
+            milestoneText.textContent = t('milestone_fmt', {
+              name: best.res.firstMilestone.name,
+              m: best.res.firstMilestone.month,
+              date: addMonthsYM(best.res.firstMilestone.month)
+            });
+          } else {
+            milestoneText.style.display = 'none';
+          }
+        }
+
+        // 4 Cards
+        const grid = document.getElementById('plansGrid');
+        grid.innerHTML = '';
+        const allCards = [
+          { key: 'base', cls: 'plan-base', label: t('plan_base'), res: base },
+          { key: 'snowball', cls: 'plan-snowball', label: t('plan_snowball'), res: snowball },
+          { key: 'avalanche', cls: 'plan-avalanche', label: t('plan_avalanche'), res: avalanche },
+          { key: 'consol', cls: 'plan-consol', label: t('plan_consol'), res: consol }
+        ];
+
+        allCards.forEach(function (item) {
+          const card = document.createElement('div');
+          const isBest = sumBal > 0 && !item.res.disabled && item.key === best.key;
+          card.className = 'plan-card ' + item.cls + (isBest ? ' best' : '');
+          const savedDiff = base.totalCost - item.res.totalCost;
+          let savedHtml = '-';
+          if (!item.res.disabled && sumBal > 0) {
+            if (item.key === 'base') {
+              savedHtml = formatMoney(0);
+            } else if (savedDiff >= 0) {
+              savedHtml = '<span class="plan-metric-val save-pos">+' + formatMoney(savedDiff) + '</span>';
+            } else {
+              savedHtml = '<span class="plan-metric-val save-neg">-' + formatMoney(Math.abs(savedDiff)) + '</span>';
+            }
+          }
+          card.innerHTML =
+            (isBest ? '<span class="best-ribbon">' + t('badge_cheapest') + '</span>' : '') +
+            '<div class="plan-card-title">' + item.label + '</div>' +
+            '<div class="plan-metric"><span class="plan-metric-label">' + t('metric_months') + '</span><span class="plan-metric-val">' + (item.res.disabled ? '-' : formatDuration(item.res.months)) + '</span></div>' +
+            '<div class="plan-metric"><span class="plan-metric-label">' + t('metric_date') + '</span><span class="plan-metric-val">' + (item.res.disabled || sumBal <= 0 ? '-' : addMonthsYM(item.res.months)) + '</span></div>' +
+            '<div class="plan-metric"><span class="plan-metric-label">' + t('metric_interest') + '</span><span class="plan-metric-val">' + (item.res.disabled ? '-' : formatMoney(item.res.totalCost)) + '</span></div>' +
+            '<div class="plan-metric"><span class="plan-metric-label">' + t('metric_saved') + '</span>' + (savedHtml.indexOf('<span') === 0 ? savedHtml : '<span class="plan-metric-val">' + savedHtml + '</span>') + '</div>';
+          grid.appendChild(card);
+        });
+
+        // Interest Bar Chart
+        const maxInt = Math.max(1, base.totalCost, snowball.totalCost, avalanche.totalCost, consol.disabled ? 0 : consol.totalCost);
+        const barsDiv = document.getElementById('interestBars');
+        barsDiv.innerHTML = '';
+        [
+          { label: t('plan_base'), val: base.totalCost, cls: 'bar-base', off: false },
+          { label: t('plan_snowball'), val: snowball.totalCost, cls: 'bar-snowball', off: false },
+          { label: t('plan_avalanche'), val: avalanche.totalCost, cls: 'bar-avalanche', off: false },
+          { label: t('plan_consol'), val: consol.totalCost, cls: 'bar-consol', off: consol.disabled }
+        ].forEach(function (b) {
+          const pct = b.off ? 0 : Math.min(100, Math.round((b.val / maxInt) * 100));
+          const row = document.createElement('div');
+          row.className = 'bar-row';
+          row.innerHTML =
+            '<div class="bar-label-line"><span>' + b.label + '</span><span>' + (b.off ? '-' : formatMoney(b.val)) + '</span></div>' +
+            '<div class="bar-track"><div class="bar-fill ' + b.cls + '" style="width:' + pct + '%"></div></div>';
+          barsDiv.appendChild(row);
+        });
+
+        // Balance Trajectory Chart
+        const tlChart = document.getElementById('timelineChart');
+        const tlLabels = document.getElementById('timelineLabels');
+        tlChart.innerHTML = '';
+        tlLabels.innerHTML = '';
+        const maxMonthsPlot = Math.max(1, base.months, best.res.months);
+        const steps = 12;
+        if (sumBal > 0) {
+          for (let i = 0; i <= steps; i++) {
+            const idx = Math.min(maxMonthsPlot - 1, Math.floor((i / steps) * (maxMonthsPlot - 1)));
+            const bBal = base.schedule[idx] ? base.schedule[idx].balance : 0;
+            const tBal = best.res.schedule[idx] ? best.res.schedule[idx].balance : 0;
+            const bPct = Math.round((bBal / sumBal) * 100);
+            const tPct = Math.round((tBal / sumBal) * 100);
+            const col = document.createElement('div');
+            col.className = 'tl-col';
+            col.innerHTML =
+              '<div class="tl-bars">' +
+              '<div class="tl-bar bar-base" style="height:' + bPct + '%"></div>' +
+              '<div class="tl-bar bar-avalanche" style="height:' + tPct + '%"></div>' +
+              '</div>';
+            tlChart.appendChild(col);
+          }
+          tlLabels.innerHTML = '<span>1' + t('unit_months') + '</span><span>' + Math.round(maxMonthsPlot / 2) + t('unit_months') + '</span><span>' + maxMonthsPlot + t('unit_months') + '</span>';
+        }
+
+        renderScheduleTable();
+      }
+
+      function updateLanguage() {
+        document.documentElement.lang = state.resolvedLang;
+        document.title = t('meta_title');
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          const key = el.getAttribute('data-i18n');
+          const val = t(key);
+          if (val.indexOf('<strong>') !== -1) el.innerHTML = val;
+          else el.textContent = val;
+        });
+        const meta = CURRENCY_META[state.currency] || CURRENCY_META.USD;
+        document.getElementById('extraCurrencyTag').textContent = meta.symbol;
+        document.getElementById('feeTypeAmountOpt').textContent = meta.symbol;
+        document.getElementById('printDate').textContent = new Date().toLocaleDateString(state.resolvedLang === 'ja' ? 'ja-JP' : 'en-US');
+        renderPresets();
+        renderLoans();
+        calculateAndRender();
+      }
+
+      function buildShareUrl() {
+        const dStr = state.loans
+          .filter(function (l) { return numSafe(l.balance, 0) > 0; })
+          .map(function (l) {
+            return [numSafe(l.balance, 0), numSafe(l.apr, 0), numSafe(l.minPay, 0), l.consol ? 1 : 0].join(',');
+          }).join(';');
+        const q = new URLSearchParams({
+          c: state.currency,
+          e: state.extraPay,
+          ca: state.consolApr,
+          cf: state.consolFee,
+          ct: state.consolFeeType,
+          d: dStr
+        });
+        return window.location.origin + window.location.pathname + '?' + q.toString();
+      }
+
+      function buildShareText() {
+        if (!lastResults) return '';
+        const list = [
+          { label: t('plan_snowball'), res: lastResults.snowball },
+          { label: t('plan_avalanche'), res: lastResults.avalanche }
+        ];
+        if (!lastResults.consol.disabled) list.push({ label: t('plan_consol'), res: lastResults.consol });
+        let best = list[0];
+        list.forEach(function (c) { if (c.res.totalCost < best.res.totalCost) best = c; });
+        const saved = Math.max(0, lastResults.base.totalCost - best.res.totalCost);
+        return t('share_text_fmt', {
+          plan: best.label,
+          saved: formatMoney(saved),
+          date: addMonthsYM(best.res.months)
+        });
+      }
+
+      function copyToClipboard(text, msg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { showToast(msg); }).catch(function () { fallbackCopy(text, msg); });
+        } else {
+          fallbackCopy(text, msg);
+        }
+      }
+
+      function fallbackCopy(text, msg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        showToast(msg);
+      }
+
+      // Event Bindings
+      document.getElementById('langSelect').addEventListener('change', function () {
+        state.langMode = this.value;
+        state.resolvedLang = this.value === 'AUTO' ? detectLang() : this.value;
+        updateLanguage();
+        saveState();
+      });
+
+      document.getElementById('currencySelect').addEventListener('change', function () {
+        state.currency = this.value;
+        const meta = CURRENCY_META[state.currency] || CURRENCY_META.USD;
+        document.getElementById('extraCurrencyTag').textContent = meta.symbol;
+        document.getElementById('feeTypeAmountOpt').textContent = meta.symbol;
+        renderPresets();
+        calculateAndRender();
+        saveState();
+      });
+
+      document.getElementById('addLoanBtn').addEventListener('click', function () {
+        if (state.loans.length >= MAX_LOANS) {
+          showToast(t('toast_max_loans'));
+          return;
+        }
+        state.loans.push({
+          name: t('default_loan_name', { n: state.loans.length + 1 }),
+          balance: 0,
+          apr: 15.0,
+          minPay: 0,
+          consol: true
+        });
+        renderLoans();
+        calculateAndRender();
+        saveState();
+      });
+
+      document.getElementById('loadSampleBtn').addEventListener('click', function () {
+        applySampleData(state.resolvedLang);
+        document.getElementById('currencySelect').value = state.currency;
+        document.getElementById('extraPayInput').value = state.extraPay;
+        document.getElementById('consolAprInput').value = state.consolApr;
+        document.getElementById('consolFeeInput').value = state.consolFee;
+        document.getElementById('consolFeeType').value = state.consolFeeType;
+        updateLanguage();
+        saveState();
+      });
+
+      document.getElementById('clearAllBtn').addEventListener('click', function () {
+        state.loans = [{ name: t('default_loan_name', { n: 1 }), balance: 0, apr: 0, minPay: 0, consol: true }];
+        state.extraPay = 0;
+        document.getElementById('extraPayInput').value = 0;
+        renderPresets();
+        renderLoans();
+        calculateAndRender();
+        saveState();
+        showToast(t('toast_cleared'));
+      });
+
+      document.getElementById('extraPayInput').addEventListener('input', function () {
+        state.extraPay = numSafe(this.value, 0);
+        renderPresets();
+        calculateAndRender();
+        saveState();
+      });
+
+      document.getElementById('consolAprInput').addEventListener('input', function () {
+        state.consolApr = numSafe(this.value, 0);
+        calculateAndRender();
+        saveState();
+      });
+
+      document.getElementById('consolFeeInput').addEventListener('input', function () {
+        state.consolFee = numSafe(this.value, 0);
+        calculateAndRender();
+        saveState();
+      });
+
+      document.getElementById('consolFeeType').addEventListener('change', function () {
+        state.consolFeeType = this.value;
+        calculateAndRender();
+        saveState();
+      });
+
+      document.getElementById('schedulePlanSelect').addEventListener('change', renderScheduleTable);
+
+      document.getElementById('csvExportBtn').addEventListener('click', function () {
+        if (!lastResults) return;
+        const planKey = document.getElementById('schedulePlanSelect').value;
+        const res = lastResults[planKey];
+        if (!res || !res.schedule) return;
+        const lines = [['Month', 'Date', 'Payment', 'Principal', 'Interest', 'EndBalance'].join(',')];
+        res.schedule.forEach(function (r) {
+          lines.push([r.month, r.date, Math.round(r.payment), Math.round(r.principal), Math.round(r.interest), Math.round(r.balance)].join(','));
+        });
+        const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'debt_payoff_schedule_' + planKey + '.csv';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast(t('toast_csv_done'));
+      });
+
+      document.getElementById('printBtn').addEventListener('click', function () {
+        document.getElementById('printDate').textContent = new Date().toLocaleDateString(state.resolvedLang === 'ja' ? 'ja-JP' : 'en-US');
+        window.print();
+      });
+
+      document.getElementById('copyResultBtn').addEventListener('click', function () {
+        const text = buildShareText() + '\n' + document.getElementById('conclusionText').textContent;
+        copyToClipboard(text, t('toast_copied'));
+      });
+
+      document.getElementById('shareUrlBtn').addEventListener('click', function () {
+        const url = buildShareUrl();
+        const text = buildShareText();
+        if (navigator.share) {
+          navigator.share({ title: t('app_title'), text: text, url: url }).catch(function () {});
+        } else {
+          copyToClipboard(text + '\n' + url, t('toast_url_copied'));
+        }
+      });
+
+      // Init
+      state.resolvedLang = detectLang();
+      const loaded = loadStateFromQueryOrStorage();
+      if (!loaded || state.loans.length === 0) {
+        applySampleData(state.resolvedLang);
+      }
+      document.getElementById('langSelect').value = state.langMode;
+      document.getElementById('currencySelect').value = state.currency;
+      document.getElementById('extraPayInput').value = state.extraPay;
+      document.getElementById('consolAprInput').value = state.consolApr;
+      document.getElementById('consolFeeInput').value = state.consolFee;
+      document.getElementById('consolFeeType').value = state.consolFeeType;
+      updateLanguage();
+    })();
+  </script>
+</body>
+</html>
